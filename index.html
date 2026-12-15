@@ -322,7 +322,8 @@ span.balloon{cursor:default;pointer-events:none}
 .nd:focus-visible .core{outline:3px solid var(--fg);outline-offset:5px}
 .mn{font:700 .78rem/1 var(--display);color:#fff;letter-spacing:-.01em}
 .core{position:absolute;display:grid;place-items:center;width:calc(var(--r)*2);height:calc(var(--r)*2);left:calc(var(--r)*-1);top:calc(var(--r)*-1);border-radius:50%;background:radial-gradient(circle at 34% 30%,color-mix(in srgb,var(--c) 55%,#fff),var(--c) 62%);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 16%,transparent),0 8px 26px color-mix(in srgb,var(--c) 38%,transparent);transform:scale(var(--s));transition:box-shadow .25s,filter .25s}
-.nd:hover .core{filter:brightness(1.1);box-shadow:0 0 0 9px color-mix(in srgb,var(--c) 22%,transparent),0 8px 32px color-mix(in srgb,var(--c) 50%,transparent)}
+@media(hover:hover){.nd:hover .core{box-shadow:0 0 0 9px color-mix(in srgb,var(--c) 22%,transparent),0 8px 32px color-mix(in srgb,var(--c) 50%,transparent)}}
+.nd,.core{-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .lab{position:absolute;left:-52px;width:104px;top:calc(var(--r)*var(--s) + 9px);text-align:center;font-size:.8rem;font-weight:600;line-height:1.15;text-shadow:0 0 6px var(--surface),0 0 6px var(--surface),0 0 10px var(--surface)}
 .pro .lab{left:-46px;width:92px;font-size:.72rem;font-weight:500}
 .nd.far .lab{font-size:.68rem;font-weight:500;color:var(--muted);left:-42px;width:84px}
