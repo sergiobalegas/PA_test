@@ -1,6 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>Profind.academy: find a study or career path that fits you</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="format-detection" content="telephone=no,email=no,address=no"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>Profind.academy: find a study or career path that fits you</title>
 <meta name="claude:search" content="Profind.academy is an interactive career and study explorer. People answer a short balloon questionnaire to find three areas that suit them, then explore a neuron-style map of professions and step into a simulated day of a job. It looks like a soft, colourful app with a map of connected blobs. Similar to a career quiz or job simulator.">
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
 <meta name="description" content="Answer a few playful questions to find areas of work and study that suit you, then try a day in a profession and see how well it fits.">
 <link rel="canonical" href="https://profind.academy/">
 <meta name="robots" content="noindex,nofollow">
@@ -113,6 +114,9 @@ h2.q{font-size:clamp(1.7rem,4.8vw,2.7rem);max-width:20ch;margin-inline:auto}
 .linkbtn:hover{color:var(--fg)}
 .linkbtn.inline{padding:0 2px;font-size:inherit}
 
+.scene.leaving{animation:leave .15s ease both}.scene.leaving>*{animation:none}
+@keyframes leave{to{opacity:0;transform:translateY(-6px)}}
+.facts .fact,.settings .srow,.mres li{animation:fade .55s cubic-bezier(.2,.8,.2,1) both}.facts .fact:nth-child(2),.settings .srow:nth-child(2),.mres li:nth-child(2){animation-delay:.07s}.facts .fact:nth-child(3),.settings .srow:nth-child(3),.mres li:nth-child(3){animation-delay:.14s}.facts .fact:nth-child(4),.settings .srow:nth-child(4),.mres li:nth-child(4){animation-delay:.21s}.facts .fact:nth-child(n+5),.settings .srow:nth-child(n+5),.mres li:nth-child(n+5){animation-delay:.28s}
 .scene>*{animation:fade .7s cubic-bezier(.2,.8,.2,1) both}
 .scene>.balloons,.scene>.duel{animation:none}
 .still,.still *{animation:none!important}
@@ -123,6 +127,7 @@ h2.q{font-size:clamp(1.7rem,4.8vw,2.7rem);max-width:20ch;margin-inline:auto}
 @keyframes away{to{opacity:0;transform:translateY(-110px) scale(.82)}}
 @keyframes ddin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @keyframes dlg{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes veilout{to{opacity:0}}@keyframes dlgout{to{opacity:0;transform:translateY(12px) scale(.97)}}.overlay.closing{animation:veilout .22s ease both}.overlay.closing .dialog{animation:dlgout .22s ease both}
 @keyframes veil{from{opacity:0}to{opacity:1}}
 
 /* Orbs: size, colour, offset and drift are set per orb from the script, so every start looks different. */
@@ -221,7 +226,7 @@ span.balloon{cursor:default;pointer-events:none}
 
 /* Login dialog */
 [hidden]{display:none!important}.overlay{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(10,14,30,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:veil .2s both}
-#delmodal{z-index:95}.delrow{display:flex;gap:10px;margin-top:20px}.delrow button{flex:1;min-height:46px;font:inherit;font-weight:600;border-radius:999px;padding:10px 14px;cursor:pointer}.delbtn{background:#d62f3f;color:#fff;border:0}.delbtn:hover{background:#b9222f}.delbtn:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+#delmodal{z-index:95}.delrow{display:flex;gap:10px;margin-top:20px}.delrow button{flex:1;min-height:46px;font:inherit;font-weight:600;border-radius:999px;padding:10px 14px;cursor:pointer}.delrow button{white-space:nowrap;padding:10px 8px;font-size:.92rem}.delrow .delbtn{flex:1.25}.delbtn{background:#d62f3f;color:#fff;border:0}.delbtn:hover{background:#b9222f}.delbtn:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
 .dialog{position:relative;width:min(400px,100%);background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px 24px 24px;text-align:left;animation:dlg .3s cubic-bezier(.2,.8,.2,1) both}
 .dialog h3{font-size:1.7rem;padding-right:36px}
 .dialog .sub{margin:8px 0 0;color:var(--muted);font-size:.95rem}
@@ -869,6 +874,7 @@ function applyTheme(){const r=document.documentElement;if(theme==='auto')r.remov
 applyTheme();
 let delArmed=false;
 function beNameOf(slug){if(!be.mapName[slug])for(const a of AREAS)for(const it of a.items)be.mapName[slugOf(it[0])]=it[0];return be.mapName[slug]||slug;}
+const noLink=t=>String(t).replace('@','@\u2060');
 function meView(){
   profile.lang=lang;
   const name=profile.name.trim();
@@ -876,7 +882,7 @@ function meView(){
   const src=(SOURCES.find(s=>s[0]===profile.source)||[])[1]||'';
   const dob=(profile.day&&profile.month&&profile.year)?profile.day+' '+MONTHS[+profile.month-1]+' '+profile.year:'';
   const rows=[[_t('Email'),profile.email],[_t('Country'),ctry],[_t('Date of birth'),dob],[_t('Found us via'),src]].filter(r=>r[1]);
-  const facts=rows.map(r=>'<div class="fact"><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>').join('');
+  const facts=rows.map(r=>'<div class="fact"><dt>'+r[0]+'</dt><dd>'+esc(r[1]===profile.email?noLink(r[1]):r[1])+'</dd></div>').join('');
   return '<section class="scene"><p class="eyebrow">'+_t('Profile')+'</p><h2 class="q" tabindex="-1">'+(name?esc(name):_t('Your profile'))+'</h2>'+(facts?'<dl class="facts">'+facts+'</dl>':'')+(profileDone?'':'<p class="lede" style="margin-bottom:24px">'+_t('Add a few details so we can tailor your suggestions.')+'</p><button class="btn blue" data-act="completeprofile" type="button">'+_t('Complete profile')+'</button>')+(be.results.length?'<h3 class="mrh">'+_t('Your results')+'</h3><ul class="mres">'+be.results.map(r=>{const nm=beNameOf(r.profession);return '<li><span>'+esc(nm)+'</span><b>'+r.match+'%</b><button class="try" type="button" data-try="'+esc(nm)+'">'+_t('Try again')+'</button></li>';}).join('')+'</ul>':'')+'<div class="settings"><div class="srow"><span id="lb-th">'+_t('Appearance')+'</span><div class="schips" role="radiogroup" aria-labelledby="lb-th">'+[['auto',_t('System')],['light',_t('Light')],['dark',_t('Dark')]].map(t=>'<button type="button" role="radio" aria-checked="'+(theme===t[0])+_t('" data-theme-set="')+t[0]+'">'+t[1]+'</button>').join('')+'</div></div>'+(LANGS.length>1?'<div class="srow"><span>'+_t('Language')+'</span><div class="sdd">'+dd('set-lang','lang',_t('Language'),LANGS,{right:true})+'</div></div>':'')+'<div class="srow"><span>'+_t('Subscription')+'</span><button type="button" class="subst'+(xp.sub?' on':'')+'" data-act="managesub" aria-haspopup="dialog">'+(xp.sub?_t('Active'):_t('Inactive'))+'</button></div></div><div class="foot2"><button class="btn" data-act="savesettings" type="button">'+_t('Save')+'</button><button class="sec" data-act="logout" type="button">'+_t('Log out')+'</button></div><div class="mydata"><button class="linkbtn danger'+(delArmed?' armed':'')+'" type="button" data-act="deleteacct">'+(delArmed?_t('Tap again to delete everything'):_t('Delete my account'))+'</button></div></section>';
 }
 
@@ -958,7 +964,15 @@ function render(still){
   if(step===S_EXP)xpStart();
   if(!still){const h=stage.querySelector('h1,h2');if(h)h.focus({preventScroll:true});}
 }
-function go(n){if(n===S_PARENT&&parent.status!=='none'&&needsParent())n=S_PARENT_STATUS;if(needsParent()&&n!==S_CONTACT&&n!==S_LEGAL&&n!==S_BLOG&&n!==S_GUARDIAN&&n!==S_ME&&n!==S_PARENT&&n!==S_PARENT_STATUS)n=parent.status==='none'?S_PARENT:S_PARENT_STATUS;track('screen_view',{step:n});if(n!==S_PROFILE&&n!==S_PARENT&&n!==S_PARENT_STATUS)pendingStart=null;if(n!==S_EXP){xp.q='';xp.sopen=false;}step=n;if(n===S_LEGAL){if(!ckEl.hidden)cookieHide();}else{try{if(location.hash.indexOf('#legal=')===0)history.replaceState(null,'',location.pathname+location.search);}catch(e){}if(cookieChoice()===null&&ckEl.hidden)setTimeout(cookieShow,300);}errs={};showErr=false;authStage='email';codeVal='';window.scrollTo(0,0);render();}
+let goT=0;
+function softRender(){
+  clearTimeout(goT);
+  const old=stage.firstElementChild;
+  if(!old||matchMedia('(prefers-reduced-motion: reduce)').matches||!stage.innerHTML.trim()){render();return;}
+  old.classList.add('leaving');
+  goT=setTimeout(render,150);
+}
+function go(n){if(n===S_PARENT&&parent.status!=='none'&&needsParent())n=S_PARENT_STATUS;if(needsParent()&&n!==S_CONTACT&&n!==S_LEGAL&&n!==S_BLOG&&n!==S_GUARDIAN&&n!==S_ME&&n!==S_PARENT&&n!==S_PARENT_STATUS)n=parent.status==='none'?S_PARENT:S_PARENT_STATUS;track('screen_view',{step:n});if(n!==S_PROFILE&&n!==S_PARENT&&n!==S_PARENT_STATUS)pendingStart=null;if(n!==S_EXP){xp.q='';xp.sopen=false;}step=n;if(n===S_LEGAL){if(!ckEl.hidden)cookieHide();}else{try{if(location.hash.indexOf('#legal=')===0)history.replaceState(null,'',location.pathname+location.search);}catch(e){}if(cookieChoice()===null&&ckEl.hidden)setTimeout(cookieShow,300);}errs={};showErr=false;authStage='email';codeVal='';window.scrollTo(0,0);softRender();}
 function afterDuels(){
   if(!signedIn)return go(S_ACCOUNT);
   go(profileDone?S_RESULTS:S_PROFILE);
@@ -1009,7 +1023,7 @@ let menuOpen=false,menuFocus=null;
 function curSection(){return step===S_LEGAL||step===S_GUARDIAN||step===S_BLOG?'':step===S_CONTACT?'contact':(step===S_EXP||step===S_TRY)?'experience':step===S_ME?'profile':'explore';}
 function syncMenu(){
   dname.textContent=profile.name.trim()||_t('Welcome');
-  dmail.textContent=profile.email;
+  dmail.textContent=noLink(profile.email);
   drawer.querySelectorAll('[data-nav]').forEach(b=>{if(b.dataset.nav===curSection())b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
 }
 function openMenu(){
@@ -1043,7 +1057,7 @@ document.getElementById('drawer-close').addEventListener('click',()=>closeMenu(t
 scrim.addEventListener('click',()=>closeMenu(true));
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('logo')){e.preventDefault();e.target.click();}});
 document.addEventListener('click',e=>{
-  if(e.target.closest('.logo')){if(menuOpen)closeMenu();try{history.replaceState(null,'',location.pathname+location.search);}catch(x){}return go(signedIn?S_EXP:0);}
+  if(e.target.closest('.logo')){if(menuOpen)closeMenu();try{history.replaceState(null,'',location.pathname+location.search);}catch(x){}return go(0);}
   if(e.target.closest('[data-blog]')){if(!BLOG_IN_APP){if(e.target.closest('a'))return;location.href='/blog/';return;}e.preventDefault();return openBlog();}
   const bp=e.target.closest('[data-post]');if(bp)return openBlog(bp.dataset.post);
   const bt=e.target.closest('[data-blogtry]');if(bt){location.hash='#try='+bt.dataset.blogtry;return;}
@@ -1450,7 +1464,7 @@ function pmOpen(name,areaId,from){
 }
 function pmClose(quiet){
   if(!pm.on)return;
-  pm.on=false;pmEl.hidden=true;pmBox.innerHTML='';document.body.style.overflow='';
+  pm.on=false;hideOv(pmEl,()=>{if(!pm.on)pmBox.innerHTML='';});document.body.style.overflow='';
   if(!quiet&&pm.from&&pm.from.focus&&document.contains(pm.from))pm.from.focus({preventScroll:true});
 }
 function proImg(name,col){
@@ -1647,8 +1661,9 @@ async function beExport(){
   if(BE_ON())data=await beRpc('export_my_data');else data={profile:{name:profile.name,country:profile.country,source:profile.source},note:'Prototype data'};
   const b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='profind-my-data.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
 }
+function hideOv(el,done){if(el.hidden)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.hidden=true;done&&done();return;}el.classList.add('closing');setTimeout(()=>{el.classList.remove('closing');el.hidden=true;done&&done();},220);}
 let delFrom=null;
-function delClose(){const dm=document.getElementById('delmodal');dm.hidden=true;if(!modalOpen&&!pm.on)document.body.style.overflow='';if(delFrom&&delFrom.isConnected)delFrom.focus({preventScroll:true});}
+function delClose(){const dm=document.getElementById('delmodal');hideOv(dm);if(!modalOpen&&!pm.on)document.body.style.overflow='';if(delFrom&&delFrom.isConnected)delFrom.focus({preventScroll:true});}
 document.getElementById('del-keep').addEventListener('click',delClose);
 document.getElementById('delmodal').addEventListener('click',e=>{if(e.target.id==='delmodal')delClose();});
 document.getElementById('del-go').addEventListener('click',()=>{delClose();beDeleteAccount();});
@@ -1999,7 +2014,7 @@ function openModal(){
   renderAuth(true);
 }
 function closeModal(){
-  modalOpen=false;modalEl.hidden=true;modalBox.innerHTML='';
+  modalOpen=false;hideOv(modalEl,()=>{if(!modalOpen)modalBox.innerHTML='';});
   document.body.style.overflow='';errs={};showErr=false;authStage='email';codeVal='';
   if(lastFocus&&lastFocus.focus&&document.contains(lastFocus)&&!lastFocus.hidden)lastFocus.focus({preventScroll:true});
 }
