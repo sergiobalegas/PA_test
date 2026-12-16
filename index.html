@@ -390,6 +390,7 @@ span.balloon{cursor:default;pointer-events:none}
 @keyframes outl{to{opacity:0;transform:translateX(-30px)}}@keyframes outf{to{opacity:0}}
 @keyframes tin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .lcount{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c)!important;margin:0!important}.lt{font:700 1.3rem/1.2 var(--display);margin:4px 0 6px}.lp{margin:10px 0 0!important;color:var(--fg)!important;font-size:.97rem;line-height:1.55}
+.dyk{margin:16px 0 4px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--c) 12%,var(--bg));border-left:4px solid var(--c)}.dyk b{display:block;font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:var(--c);margin-bottom:6px}.dyk p{margin:0 0 8px;font-size:.92rem;line-height:1.5}.dyk p:last-child{margin-bottom:0}
 .lfacts{display:grid;gap:8px;margin:16px 0 4px}.lfacts div{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:.88rem;align-items:baseline}.lfacts b{color:var(--c)}.lfacts span{color:var(--fg)}
 p.lk{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:18px 0 8px!important}.terms{display:flex;flex-wrap:wrap;gap:8px}.chip.on{background:var(--c);border-color:var(--c);color:#fff}
 .termdef{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--bg);font-size:.92rem;min-height:46px;color:var(--fg)}
@@ -1782,7 +1783,7 @@ function dayHtml(col){
 function learnHtml(col){
   const L=tr.c.learn,s=tr.st.learn,ch=L.chapters[s.ch],last=L.chapters.length-1;
   return pic(ch.t+tr.name,col,ch.cap,false)+'<p class="lcount">'+_t('Chapter')+' '+(s.ch+1)+' '+_t('of')+' '+L.chapters.length+'</p><h4 class="lt">'+esc(ch.t)+'</h4>'+ch.p.map(x=>'<p class="lp">'+esc(x)+'</p>').join('')+
-   '<div class="lfacts">'+ch.facts.map(f=>'<div><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>').join('')+'</div>'+
+   (ch.dyk&&ch.dyk.length?'<div class="dyk"><b>'+_t('Did you know?')+'</b>'+ch.dyk.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>':'')+'<div class="lfacts">'+ch.facts.map(f=>'<div><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>').join('')+'</div>'+
    '<p class="lk">'+_t('Key terms')+'</p><div class="terms">'+ch.terms.map((t,j)=>'<button type="button" class="chip'+(s.term===j?' on':'')+_t('" data-tr="term" data-v="')+j+_t('" aria-pressed="')+(s.term===j)+'">'+esc(t[0])+'</button>').join('')+'</div>'+
    '<div class="termdef" aria-live="polite">'+(s.term>=0?esc(ch.terms[s.term][1]):_t('Tap a term to see what it means.'))+'</div>'+
    '<div class="dots" aria-hidden="true">'+L.chapters.map((x,j)=>'<i class="'+(j<=s.ch?'on':'')+'"></i>').join('')+'</div>'+
