@@ -401,6 +401,7 @@ p.lk{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:upperc
 .hs.seen{background:var(--c);animation:none}.hs.cur{outline:3px solid var(--fg);outline-offset:2px}
 @keyframes ping{70%{box-shadow:0 0 0 14px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .cap{font-size:.78rem;color:var(--muted)!important;margin:8px 0 0!important}.hotinfo{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--bg);min-height:78px}.hotinfo b{font-size:1.02rem}.hotinfo p{margin:6px 0 0;color:var(--fg)}
+.hintbtn{display:block;margin:10px 0 0}.hintbox{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--bg);font-size:.9rem;animation:fade .35s both}.hintbox b{color:var(--c);margin-right:4px}
 .dkind{font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c);margin:14px 0 6px}.dq{font:600 1.22rem/1.3 'Bricolage Grotesque','DM Sans',sans-serif;margin:0 0 14px}
 .gval{font:700 2.4rem/1 'Bricolage Grotesque',sans-serif;text-align:center;margin:12px 0 10px}.gval b{color:var(--c)}.gval{font-size:2.4rem}
 .rng{width:100%;margin:6px 0;accent-color:var(--c);height:28px}.gscale{display:flex;justify-content:space-between;font-size:.76rem;color:var(--muted);margin-bottom:6px}
@@ -1889,9 +1890,10 @@ function dykHtml(){
   }else{
     h+='<div class="plans" role="radiogroup">'+it.o.map((o,m)=>'<button class="opt'+(a&&a.c===m?' pick':'')+(a&&m===it.a?' right':'')+'" type="button" data-tr="dopt" data-v="'+m+'"'+(a?' disabled':'')+'>'+esc(o)+'</button>').join('')+'</div>';
   }
-  if(a)h+='<div class="fb '+(a.ok?'good':'')+'"><b>'+(a.ok?(it.t==='guess'?_t('Close! '):_t('Right. ')):(it.t==='guess'?_t('Not quite. '):_t('Surprise! ')))+'</b>'+esc(it.f)+'</div>';
+  if(a)h+='<div class="fb '+(a.ok?'good':'')+'"><b>'+(a.ok?(it.t==='guess'?(a.exact?_t('Spot on! '):_t('Close! ')):_t('Right. ')):(it.t==='guess'?_t('Not quite. '):_t('Surprise! ')))+'</b>'+esc(it.f)+'</div>';
   return h;
 }
+const hintHtml=(h,on,act)=>h?(on?'<div class="hintbox"><b>'+_t('Hint')+'</b> '+esc(h)+'</div>':'<button type="button" class="linkbtn hintbtn" data-tr="'+act+'">'+_t('Need a hint?')+'</button>'):'';
 function tuneHtml(){
   const T=tr.c.tune,s=tr.st.tune;
   const pc=(d,x)=>((x-d.min)/(d.max-d.min)*100).toFixed(1);
@@ -1902,6 +1904,7 @@ function tuneHtml(){
   }).join('');
   const all=T.dials.every((d,j)=>st(d,s.v[j])==='ok');
   if(s.shown&&all&&T.win)h+='<div class="fb good dres"><b>'+_t('Dialled in. ')+'</b>'+esc(T.win)+'</div>';
+  h+=hintHtml(T.hint,s.hint,'thint');
   h+='<div class="pm-actions"><button class="btn small" type="button" data-tr="tcheck">'+(s.checked?_t('Check again'):_t('Check my settings'))+'</button></div>';
   return h;
 }
@@ -1909,7 +1912,7 @@ function matchHtml(){
   const M=tr.c.match,s=tr.st.match,n=M.pairs.length,dn=Object.keys(s.done).length;
   const L=M.pairs.map((p,j)=>'<button type="button" class="mc'+(s.done[j]?' done':'')+(s.sel===j?' sel':'')+(s.bad&&s.bad[0]===j?' bad':'')+'" data-tr="mL" data-v="'+j+'"'+(s.done[j]?' disabled':'')+'>'+esc(p[0])+'</button>').join('');
   const R=s.order.map(k=>'<button type="button" class="mc'+(s.done[k]?' done':'')+(s.bad&&s.bad[1]===k?' bad':'')+'" data-tr="mR" data-v="'+k+'"'+(s.done[k]?' disabled':'')+'>'+esc(M.pairs[k][1])+'</button>').join('');
-  return '<p class="mcount">'+dn+' '+_t('of')+' '+n+' '+_t('matched')+'</p><div class="mgrid"><div>'+L+'</div><div>'+R+'</div></div>'+(dn>=n&&M.win?'<div class="fb good"><b>'+_t('All matched. ')+'</b>'+esc(M.win)+'</div>':'');
+  return hintHtml(M.hint,s.hint,'mhint')+'<p class="mcount">'+dn+' '+_t('of')+' '+n+' '+_t('matched')+'</p><div class="mgrid"><div>'+L+'</div><div>'+R+'</div></div>'+(dn>=n&&M.win?'<div class="fb good"><b>'+_t('All matched. ')+'</b>'+esc(M.win)+'</div>':'');
 }
 function revInfo(){const r=tr.c.rev,it=tr.st.rev.cur>=0?r.items[tr.st.rev.cur]:null;return it?'<b>'+esc(it.t)+'</b><p>'+esc(it.d)+'</p>':'<p>'+_t('Tap an item to see what it is.')+'</p>';}
 function hotInfo(){const h=tr.c.hot,sp=tr.st.hot.cur>=0?h.spots[tr.st.hot.cur]:null;return sp?'<b>'+esc(sp.t)+'</b><p>'+esc(sp.d)+'</p>':'<p>'+_t('Nothing selected yet.')+'</p>';}
@@ -2055,8 +2058,10 @@ function trAct(a,b){
   if(a==='scn'){const j=+k[3];if(s.scn[j]>=0)return;s.scn[j]=v;track('activity_answered',{profession:tr.name,step:k,choice:v,alignment:c.scn[j].opts[v][2]});}
   else if(a==='place'){s.ord.placed.push(v);if(s.ord.placed.length===c.ord.steps.length){s.ord.done=true;track('activity_answered',{profession:tr.name,step:'ord',correct:s.ord.placed.every((x,j)=>x===j)});}}
   else if(a==='oreset')s.ord.placed=[];
-  else if(a==='glock'){const i=s.dyk.i,it=c.dyk.items[i];if(s.dyk.ans[i])return;const v=s.dyk.v[i]!==undefined?s.dyk.v[i]:(it.start!==undefined?it.start:Math.round((it.min+it.max)/2/(it.step||1))*(it.step||1));s.dyk.ans[i]={v:v,ok:Math.abs(v-it.a)<=(it.tol!==undefined?it.tol:.12*(it.max-it.min))};track('activity_answered',{profession:tr.name,step:'dyk',item:i,ok:s.dyk.ans[i].ok});}
+  else if(a==='glock'){const i=s.dyk.i,it=c.dyk.items[i];if(s.dyk.ans[i])return;const v=s.dyk.v[i]!==undefined?s.dyk.v[i]:(it.start!==undefined?it.start:Math.round((it.min+it.max)/2/(it.step||1))*(it.step||1));s.dyk.ans[i]={v:v,ok:Math.abs(v-it.a)<=(it.tol!==undefined?it.tol:.12*(it.max-it.min)),exact:Math.abs(v-it.a)<=.02*(it.max-it.min)};track('activity_answered',{profession:tr.name,step:'dyk',item:i,ok:s.dyk.ans[i].ok});}
   else if(a==='dopt'){const i=s.dyk.i,it=c.dyk.items[i];if(s.dyk.ans[i])return;let ok;if(it.t==='myth')ok=(v===0)===!!it.a;else if(it.t==='more')ok=it.o[v][1]===Math.max(it.o[0][1],it.o[1][1]);else ok=v===it.a;s.dyk.ans[i]={c:v,ok:ok};track('activity_answered',{profession:tr.name,step:'dyk',item:i,ok:ok});}
+  else if(a==='thint'){s.tune.hint=true;document.getElementById('tunebox').innerHTML=tuneHtml();return;}
+  else if(a==='mhint'){s.match.hint=true;document.getElementById('matchbox').innerHTML=matchHtml();return;}
   else if(a==='tcheck'){s.tune.shown=true;s.tune.checked=true;document.getElementById('tunebox').innerHTML=tuneHtml();trSync();return;}
   else if(a==='mL'){if(s.match.done[v])return;s.match.sel=v;s.match.bad=null;document.getElementById('matchbox').innerHTML=matchHtml();return;}
   else if(a==='mR'){
