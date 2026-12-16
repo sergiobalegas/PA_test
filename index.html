@@ -119,7 +119,7 @@ h2.q{font-size:clamp(1.7rem,4.8vw,2.7rem);max-width:20ch;margin-inline:auto}
 .facts .fact,.settings .srow,.mres li{animation:fade .55s cubic-bezier(.2,.8,.2,1) both}.facts .fact:nth-child(2),.settings .srow:nth-child(2),.mres li:nth-child(2){animation-delay:.07s}.facts .fact:nth-child(3),.settings .srow:nth-child(3),.mres li:nth-child(3){animation-delay:.14s}.facts .fact:nth-child(4),.settings .srow:nth-child(4),.mres li:nth-child(4){animation-delay:.21s}.facts .fact:nth-child(n+5),.settings .srow:nth-child(n+5),.mres li:nth-child(n+5){animation-delay:.28s}
 .scene>*{animation:fade .7s cubic-bezier(.2,.8,.2,1) both}
 .scene>.balloons,.scene>.duel{animation:none}
-.still,.still *{animation:none!important}
+.still,.still>*{animation:none!important}.still>.tstage.in-slide{animation:fromr .5s cubic-bezier(.2,.8,.2,1) both!important}.still>.tstage.in-fade{animation:fade .55s ease both!important}
 @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(54px) scale(.88)}to{opacity:1;transform:none}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
@@ -383,7 +383,7 @@ span.balloon{cursor:default;pointer-events:none}
 .flip .fr{background:var(--bg)}.flip .fr b{display:block;font-size:1.02rem}.flip .fr small{color:var(--muted)}
 .flip .bk{transform:rotateY(180deg);background:color-mix(in srgb,var(--c) 11%,var(--surface));border-color:color-mix(in srgb,var(--c) 45%,var(--line));font-size:.95rem;display:flex;align-items:center}
 
-.sw{animation:none}.sw.outl{animation:outl .17s ease-in both}.sw.outr{animation:outr .17s ease-in both}@keyframes outl{to{opacity:0;transform:translateX(-40px)}}@keyframes outr{to{opacity:0;transform:translateX(40px)}}.dtime{transition:transform .3s}.sw.fromr .dtime,.sw.froml .dtime{animation:tpop .5s .15s cubic-bezier(.2,.8,.2,1) both}@keyframes tpop{from{transform:scale(.6);opacity:0}}.sw.fromr{animation:fromr .45s cubic-bezier(.2,.8,.2,1) both}.sw.froml{animation:froml .45s cubic-bezier(.2,.8,.2,1) both}.sw.fade,.hotinfo.fade{animation:fade .4s both}
+.sw{animation:none}.sw.outl{animation:swoutl .17s ease-in both}.sw.outr{animation:swoutr .17s ease-in both}@keyframes swoutl{to{opacity:0;transform:translateX(-40px)}}@keyframes swoutr{to{opacity:0;transform:translateX(40px)}}.dtime{transition:transform .3s}.sw.fromr .dtime,.sw.froml .dtime{animation:tpop .5s .15s cubic-bezier(.2,.8,.2,1) both}@keyframes tpop{from{transform:scale(.6);opacity:0}}.sw.fromr{animation:fromr .45s cubic-bezier(.2,.8,.2,1) both}.sw.froml{animation:froml .45s cubic-bezier(.2,.8,.2,1) both}.sw.fade,.hotinfo.fade{animation:fade .4s both}
 @keyframes fromr{from{opacity:0;transform:translateX(56px)}to{opacity:1;transform:none}}
 @keyframes froml{from{opacity:0;transform:translateX(-56px)}to{opacity:1;transform:none}}
 .tstage.in-slide{animation:fromr .5s cubic-bezier(.2,.8,.2,1) both}.tstage.in-fade{animation:fade .55s ease both}.tstage.out-slide{animation:outl .2s ease both}.tstage.out-fade{animation:outf .2s ease both}
@@ -1808,9 +1808,9 @@ function learnHtml(col){
    '<div class="tnav">'+(s.ch>0?'<button type="button" class="linkbtn" data-tr="lprev">'+_t('&larr; Previous')+'</button>':'<span></span>')+(s.ch<last?'<button type="button" class="btn small" data-tr="lnext">'+_t('Next chapter &rarr;')+'</button>':'<span></span>')+'</div>';
 }
 let swapT=0;
-function swapIn(id,html,dir){
+function swapIn(id,html,dir,cb){
   const el=document.getElementById(id);if(!el)return;
-  const put=()=>{const e2=document.getElementById(id);if(!e2)return;e2.classList.remove('fromr','froml','fade','outl','outr');e2.innerHTML=html;void e2.offsetWidth;e2.classList.add(dir>0?'fromr':dir<0?'froml':'fade');};
+  const put=()=>{const e2=document.getElementById(id);if(!e2)return;e2.classList.remove('fromr','froml','fade','outl','outr');e2.innerHTML=html;void e2.offsetWidth;e2.classList.add(dir>0?'fromr':dir<0?'froml':'fade');cb&&cb();};
   clearTimeout(swapT);
   if(!dir||matchMedia('(prefers-reduced-motion: reduce)').matches){put();return;}
   el.classList.remove('fromr','froml','fade');el.classList.add(dir>0?'outl':'outr');
@@ -2044,8 +2044,8 @@ function trAct(a,b){
   const s=tr.st,c=tr.c,v=b.dataset.v!==undefined?+b.dataset.v:0,col=areaCol(AREAS.find(x=>x.id===tr.area));
   if(a==='leave'){track('experience_left',{profession:tr.name,step:tr.steps[tr.i]});xp.want={area:tr.area,name:null};return go(S_EXP);}
   if(a==='flip'){b.classList.add('on');b.setAttribute('aria-pressed','true');s.hook[v]=true;return trSync();}
-  if(a==='dprev'||a==='dnext'){const d=a==='dnext'?1:-1;s.day=Math.max(0,Math.min(c.day.length-1,s.day+d));swapIn('sw',dayHtml(col),d);return trSync();}
-  if(a==='lprev'||a==='lnext'){const d=a==='lnext'?1:-1;s.learn.ch=Math.max(0,Math.min(c.learn.chapters.length-1,s.learn.ch+d));s.learn.max=Math.max(s.learn.max,s.learn.ch);s.learn.term=-1;swapIn('sw',learnHtml(col),d);return trSync();}
+  if(a==='dprev'||a==='dnext'){const d=a==='dnext'?1:-1;s.day=Math.max(0,Math.min(c.day.length-1,s.day+d));swapIn('sw',dayHtml(col),d,trSync);return;}
+  if(a==='lprev'||a==='lnext'){const d=a==='lnext'?1:-1;s.learn.ch=Math.max(0,Math.min(c.learn.chapters.length-1,s.learn.ch+d));s.learn.max=Math.max(s.learn.max,s.learn.ch);s.learn.term=-1;swapIn('sw',learnHtml(col),d,trSync);return;}
   if(a==='term'){s.learn.term=s.learn.term===v?-1:v;const sw=document.getElementById('sw'),y=sw.getBoundingClientRect().top;swapIn('sw',learnHtml(col),0);return;}
   if(a==='spot'){
     s.hot.cur=v;s.hot.seen[v]=true;
