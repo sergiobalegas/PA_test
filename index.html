@@ -383,9 +383,9 @@ span.balloon{cursor:default;pointer-events:none}
 .flip .fr{background:var(--bg)}.flip .fr b{display:block;font-size:1.02rem}.flip .fr small{color:var(--muted)}
 .flip .bk{transform:rotateY(180deg);background:color-mix(in srgb,var(--c) 11%,var(--surface));border-color:color-mix(in srgb,var(--c) 45%,var(--line));font-size:.95rem;display:flex;align-items:center}
 
-.sw{animation:none}.sw.fromr{animation:fromr .45s cubic-bezier(.2,.8,.2,1) both}.sw.froml{animation:froml .45s cubic-bezier(.2,.8,.2,1) both}.sw.fade,.hotinfo.fade{animation:fade .4s both}
-@keyframes fromr{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
-@keyframes froml{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+.sw{animation:none}.sw.outl{animation:outl .17s ease-in both}.sw.outr{animation:outr .17s ease-in both}@keyframes outl{to{opacity:0;transform:translateX(-40px)}}@keyframes outr{to{opacity:0;transform:translateX(40px)}}.dtime{transition:transform .3s}.sw.fromr .dtime,.sw.froml .dtime{animation:tpop .5s .15s cubic-bezier(.2,.8,.2,1) both}@keyframes tpop{from{transform:scale(.6);opacity:0}}.sw.fromr{animation:fromr .45s cubic-bezier(.2,.8,.2,1) both}.sw.froml{animation:froml .45s cubic-bezier(.2,.8,.2,1) both}.sw.fade,.hotinfo.fade{animation:fade .4s both}
+@keyframes fromr{from{opacity:0;transform:translateX(56px)}to{opacity:1;transform:none}}
+@keyframes froml{from{opacity:0;transform:translateX(-56px)}to{opacity:1;transform:none}}
 .tstage.in-slide{animation:fromr .5s cubic-bezier(.2,.8,.2,1) both}.tstage.in-fade{animation:fade .55s ease both}.tstage.out-slide{animation:outl .2s ease both}.tstage.out-fade{animation:outf .2s ease both}
 @keyframes outl{to{opacity:0;transform:translateX(-30px)}}@keyframes outf{to{opacity:0}}
 @keyframes tin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -1807,9 +1807,14 @@ function learnHtml(col){
    '<div class="dots" aria-hidden="true">'+L.chapters.map((x,j)=>'<i class="'+(j<=s.ch?'on':'')+'"></i>').join('')+'</div>'+
    '<div class="tnav">'+(s.ch>0?'<button type="button" class="linkbtn" data-tr="lprev">'+_t('&larr; Previous')+'</button>':'<span></span>')+(s.ch<last?'<button type="button" class="btn small" data-tr="lnext">'+_t('Next chapter &rarr;')+'</button>':'<span></span>')+'</div>';
 }
+let swapT=0;
 function swapIn(id,html,dir){
   const el=document.getElementById(id);if(!el)return;
-  el.innerHTML=html;el.classList.remove('fromr','froml','fade');void el.offsetWidth;el.classList.add(dir>0?'fromr':dir<0?'froml':'fade');
+  const put=()=>{const e2=document.getElementById(id);if(!e2)return;e2.classList.remove('fromr','froml','fade','outl','outr');e2.innerHTML=html;void e2.offsetWidth;e2.classList.add(dir>0?'fromr':dir<0?'froml':'fade');};
+  clearTimeout(swapT);
+  if(!dir||matchMedia('(prefers-reduced-motion: reduce)').matches){put();return;}
+  el.classList.remove('fromr','froml','fade');el.classList.add(dir>0?'outl':'outr');
+  swapT=setTimeout(put,170);
 }
 function tryView(){
   const a=AREAS.find(x=>x.id===tr.area),col=areaCol(a),k=tr.steps[tr.i],key=trKey(),c=tr.c,s=tr.st,n=tr.steps.length;
