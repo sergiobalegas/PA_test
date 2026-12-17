@@ -394,7 +394,7 @@ span.balloon{cursor:default;pointer-events:none}
 .lfacts{display:grid;gap:8px;margin:16px 0 4px}.lfacts div{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:.88rem;align-items:baseline}.lfacts b{color:var(--c)}.lfacts span{color:var(--fg)}
 p.lk{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:18px 0 8px!important}.terms{display:flex;flex-wrap:wrap;gap:8px}.chip.on{background:var(--c);border-color:var(--c);color:#fff}
 .termdef{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--bg);font-size:.92rem;min-height:46px;color:var(--fg)}
-.dayhead{display:flex;align-items:center;gap:12px}.dayhead h4{margin:0;font-size:1.15rem}.dtime{font:700 .85rem/1 'DM Sans',sans-serif;padding:7px 10px;border-radius:99px;background:var(--c);color:#fff}
+.dclockrow{display:flex;justify-content:center;margin:0 0 12px}.dclockrow .dtime{font-size:1.5rem;padding:10px 20px;letter-spacing:.04em;font-variant-numeric:tabular-nums;min-width:112px;text-align:center;box-shadow:0 4px 14px color-mix(in srgb,var(--c) 35%,transparent);transition:box-shadow .3s,transform .3s}.dclockrow .dtime.run{transform:scale(1.06);box-shadow:0 6px 22px color-mix(in srgb,var(--c) 55%,transparent)}.dayhead{display:flex;align-items:center;gap:12px}.dayhead h4{margin:0;font-size:1.15rem}.dtime{font:700 .85rem/1 'DM Sans',sans-serif;padding:7px 10px;border-radius:99px;background:var(--c);color:#fff}
 .dots{display:flex;gap:6px;margin:16px 0 4px}.dots i{width:22px;height:5px;border-radius:5px;background:var(--line)}.dots i.on{background:var(--c)}.tnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}.tnav .linkbtn,.tnav .btn{min-height:46px;display:inline-flex;align-items:center}.tnav .linkbtn{padding:0 4px}
 .dense .pro .lab{left:-38px;width:76px;font-size:.66rem;line-height:1.12}.hotbox{position:relative;border-radius:16px;overflow:hidden;background:var(--bg)}.fuse{display:block;width:100%;height:auto}
 .hs{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:0;background:color-mix(in srgb,var(--c) 85%,#fff);cursor:pointer;padding:0;box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 55%,transparent);animation:ping 1.8s infinite}
@@ -466,7 +466,7 @@ html.pfin body{opacity:0;animation:pfin .4s ease .12s both}
 <div class="progress" aria-hidden="true"><b id="bar"></b></div>
 <div class="backrow"><button class="iconback" id="back" type="button" aria-label="Back" hidden>&larr;</button></div>
 <main id="stage" tabindex="-1"><noscript><nav><a href="/PA_test/professions/">Professions A to Z</a> &middot; <a href="/PA_test/blog/">Blog</a></nav><h1>Find work and study that fits you.</h1><p>Profind.academy asks a few playful questions, suggests three areas that suit you, and lets you try a day in a profession. Please turn on JavaScript to use it.</p></noscript></main>
-<footer class="legal">&copy; <span id="yr">2026</span> Profind.academy &middot; Built with AI. <span class="ver">v1.3a · 17 Dec 16:34 UTC</span></footer>
+<footer class="legal">&copy; <span id="yr">2026</span> Profind.academy &middot; Built with AI. <span class="ver">v1.3b &middot; 17 Dec 16:47 UTC</span></footer>
 <div class="cookie" id="cookie" role="dialog" aria-labelledby="ck-t" hidden><p id="ck-t"><b>Cookies</b><br>We use cookies to understand where visitors come from (analytics) and to show our ads to the right people (marketing). Both are optional and off until you choose. They are never used for people under 18. <a href="#" data-lg="cookies">Details</a></p>
 <div class="ckrow"><button class="sec" type="button" data-ck="none">Decline all</button><button class="btn" type="button" data-ck="all">Accept all</button></div>
 <button class="cklink" type="button" id="ck-more" aria-expanded="false" aria-controls="ck-panel">Choose what to allow</button>
@@ -1822,7 +1822,7 @@ const FUSE='<svg viewBox="0 0 300 200" class="fuse" aria-hidden="true"><rect x="
 
 function dayHtml(col){
   const c=tr.c,s=tr.st,d=c.day[s.day],last=c.day.length-1;
-  return pic(d[0]+tr.name,col,d[3],true)+'<div class="dayhead"><span class="dtime">'+d[0]+'</span><h4>'+esc(d[1])+'</h4></div><p>'+esc(d[2])+'</p><div class="dots" aria-hidden="true">'+c.day.map((x,j)=>'<i class="'+(j<=s.day?'on':'')+'"></i>').join('')+'</div><div class="tnav">'+(s.day>0?'<button type="button" class="linkbtn" data-tr="dprev">'+_t('&larr; Earlier')+'</button>':'<span></span>')+(s.day<last?'<button type="button" class="btn small" data-tr="dnext">'+_t('Later in the day &rarr;')+'</button>':'<span></span>')+'</div>';
+  return pic(d[0]+tr.name,col,d[3],true)+'<div class="dayhead"><h4>'+esc(d[1])+'</h4></div><p>'+esc(d[2])+'</p><div class="dots" aria-hidden="true">'+c.day.map((x,j)=>'<i class="'+(j<=s.day?'on':'')+'"></i>').join('')+'</div><div class="tnav">'+(s.day>0?'<button type="button" class="linkbtn" data-tr="dprev">'+_t('&larr; Earlier')+'</button>':'<span></span>')+(s.day<last?'<button type="button" class="btn small" data-tr="dnext">'+_t('Later in the day &rarr;')+'</button>':'<span></span>')+'</div>';
 }
 function learnHtml(col){
   const L=tr.c.learn,s=tr.st.learn,ch=L.chapters[s.ch],last=L.chapters.length-1;
@@ -1832,6 +1832,20 @@ function learnHtml(col){
    '<div class="termdef" aria-live="polite">'+(s.term>=0?esc(ch.terms[s.term][1]):_t('Tap a term to see what it means.'))+'</div>'+
    '<div class="dots" aria-hidden="true">'+L.chapters.map((x,j)=>'<i class="'+(j<=s.ch?'on':'')+'"></i>').join('')+'</div>'+
    '<div class="tnav">'+(s.ch>0?'<button type="button" class="linkbtn" data-tr="lprev">'+_t('&larr; Previous')+'</button>':'<span></span>')+(s.ch<last?'<button type="button" class="btn small" data-tr="lnext">'+_t('Next chapter &rarr;')+'</button>':'<span></span>')+'</div>';
+}
+let clockRaf=0;
+function tickClock(from,to,dir){
+  const el=document.getElementById('dclock');if(!el)return;
+  cancelAnimationFrame(clockRaf);el.classList.remove('run');
+  const P=x=>{const m=/^(\d{1,2}):(\d{2})/.exec(x||'');return m?(+m[1])*60+(+m[2]):null;},fmt=n=>{n=((Math.round(n)%1440)+1440)%1440;return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');};
+  const f=P(from);let t=P(to);
+  if(f===null||t===null||from===to||matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=to;return;}
+  if(dir>0&&t<f)t+=1440;if(dir<0&&t>f)t-=1440;
+  const dur=Math.min(1300,500+Math.abs(t-f)*3),t0=performance.now();el.classList.add('run');
+  const step=now=>{const k=Math.min(1,(now-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    if(!document.getElementById('dclock')||document.getElementById('dclock')!==el)return;
+    if(k<1){el.textContent=fmt(f+(t-f)*e);clockRaf=requestAnimationFrame(step);}else{el.textContent=to;el.classList.remove('run');}};
+  clockRaf=requestAnimationFrame(step);
 }
 let swapT=0;
 function swapIn(id,html,dir,cb){
@@ -1853,7 +1867,7 @@ function tryView(){
     title=c.learn.title;body='<div class="sw" id="sw">'+learnHtml(col)+'</div>';
   }else if(key==='day'){
     title=c.dayTitle||(I18N.cur==='en'?_t('A day as ')+articleOf(tr.name)+' '+lcName(tr.name):_t('A day as ')+_t(tr.name).toLowerCase());
-    body='<div class="sw" id="sw">'+dayHtml(col)+'</div>';
+    body='<div class="dclockrow"><span class="dtime" id="dclock" role="timer" aria-live="off">'+esc(c.day[s.day][0])+'</span></div><div class="sw" id="sw">'+dayHtml(col)+'</div>';
   }else if(key==='hot'){
     const h=c.hot;title=h.title;
     body='<p class="tsub">'+esc(h.intro)+'</p><div class="hotbox">'+FUSE+h.spots.map((p,j)=>'<button type="button" class="hs'+(s.hot.cur===j?' cur':'')+(s.hot.seen[j]?' seen':'')+_t('" style="left:')+p.x+_t('%;top:')+p.y+_t('%" data-tr="spot" data-v="')+j+_t('" aria-label="')+esc(p.t)+'"></button>').join('')+'</div><p class="cap">'+esc(h.cap)+'</p><div class="hotinfo" id="hotinfo" aria-live="polite">'+hotInfo()+'</div>';
@@ -2070,7 +2084,7 @@ function trAct(a,b){
   const s=tr.st,c=tr.c,v=b.dataset.v!==undefined?+b.dataset.v:0,col=areaCol(AREAS.find(x=>x.id===tr.area));
   if(a==='leave'){track('experience_left',{profession:tr.name,step:tr.steps[tr.i]});xp.want={area:tr.area,name:null};return go(S_EXP);}
   if(a==='flip'){b.classList.add('on');b.setAttribute('aria-pressed','true');s.hook[v]=true;return trSync();}
-  if(a==='dprev'||a==='dnext'){const d=a==='dnext'?1:-1;s.day=Math.max(0,Math.min(c.day.length-1,s.day+d));swapIn('sw',dayHtml(col),d,trSync);return;}
+  if(a==='dprev'||a==='dnext'){const d=a==='dnext'?1:-1,from=c.day[s.day][0];s.day=Math.max(0,Math.min(c.day.length-1,s.day+d));tickClock(from,c.day[s.day][0],d);swapIn('sw',dayHtml(col),d,trSync);return;}
   if(a==='lprev'||a==='lnext'){const d=a==='lnext'?1:-1;s.learn.ch=Math.max(0,Math.min(c.learn.chapters.length-1,s.learn.ch+d));s.learn.max=Math.max(s.learn.max,s.learn.ch);s.learn.term=-1;swapIn('sw',learnHtml(col),d,trSync);return;}
   if(a==='term'){s.learn.term=s.learn.term===v?-1:v;const sw=document.getElementById('sw'),y=sw.getBoundingClientRect().top;swapIn('sw',learnHtml(col),0);return;}
   if(a==='spot'){
