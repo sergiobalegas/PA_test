@@ -466,7 +466,7 @@ html.pfin body{opacity:0;animation:pfin .4s ease .12s both}
 <div class="progress" aria-hidden="true"><b id="bar"></b></div>
 <div class="backrow"><button class="iconback" id="back" type="button" aria-label="Back" hidden>&larr;</button></div>
 <main id="stage" tabindex="-1"><noscript><nav><a href="/PA_test/professions/">Professions A to Z</a> &middot; <a href="/PA_test/blog/">Blog</a></nav><h1>Find work and study that fits you.</h1><p>Profind.academy asks a few playful questions, suggests three areas that suit you, and lets you try a day in a profession. Please turn on JavaScript to use it.</p></noscript></main>
-<footer class="legal">&copy; <span id="yr">2026</span> Profind.academy &middot; Built with AI. <span class="ver">v1.3b &middot; 17 Dec 16:47 UTC</span></footer>
+<footer class="legal">&copy; <span id="yr">2026</span> Profind.academy &middot; Built with AI. <span class="ver">v1.3c &middot; 17 Dec 17:06 UTC</span></footer>
 <div class="cookie" id="cookie" role="dialog" aria-labelledby="ck-t" hidden><p id="ck-t"><b>Cookies</b><br>We use cookies to understand where visitors come from (analytics) and to show our ads to the right people (marketing). Both are optional and off until you choose. They are never used for people under 18. <a href="#" data-lg="cookies">Details</a></p>
 <div class="ckrow"><button class="sec" type="button" data-ck="none">Decline all</button><button class="btn" type="button" data-ck="all">Accept all</button></div>
 <button class="cklink" type="button" id="ck-more" aria-expanded="false" aria-controls="ck-panel">Choose what to allow</button>
@@ -1617,13 +1617,14 @@ async function beVerify(email,token){
   be.sess={access_token:j.access_token,refresh_token:j.refresh_token,user:j.user};be.uid=j.user.id;beSave();
 }
 function beIso(){const y=profile.year,m=('0'+profile.month).slice(-2),d=('0'+profile.day).slice(-2);return y+'-'+m+'-'+d;}
+function beHydrate(){(be.results||[]).forEach(r=>{const nm=beNameOf(r.profession);if(!nm)return;xp.done[nm]=true;xp.res[nm]={fit:r.fit,interest:r.interest,match:r.match};});}
 async function beLoadAccount(){
   const uid=be.uid||(be.sess&&be.sess.user&&be.sess.user.id);be.uid=uid;
   const q=p=>beReq(p).catch(()=>null);
   const [p,acc,sub,g,res]=await Promise.all([q('/rest/v1/profiles?select=first_name,country,birth_date,source,phone,marketing_email,marketing_sms&id=eq.'+uid),beRpc('my_access').catch(()=>null),q('/rest/v1/subscriptions?select=plan,status,current_period_end,cancel_at_period_end,started_at,withdrawn_at'),q('/rest/v1/guardian_approvals?select=status,parent_email,requested_at&order=requested_at.desc&limit=1'),q('/rest/v1/latest_results?select=profession,fit,interest,match,created_at&order=created_at.desc')]);
   if(p&&p[0]){const r=p[0],b=String(r.birth_date||'').split('-');profile.name=r.first_name||'';profile.country=r.country||'';profile.source=r.source||'';profile.phone=r.phone||'';profile.mkEmail=!!r.marketing_email;profile.mkSms=!!r.marketing_sms;profile.terms=true;be.mk={terms:true,mkEmail:!!r.marketing_email,mkSms:!!r.marketing_sms};profile.year=b[0]||'';profile.month=String(+b[1]||'');profile.day=String(+b[2]||'');profileDone=true;}
   if(!profile.email&&be.sess&&be.sess.user)profile.email=be.sess.user.email||'';
-  be.acc=acc;be.sub=sub&&sub[0]||null;be.guard=g&&g[0]||null;be.results=res||[];
+  be.acc=acc;be.sub=sub&&sub[0]||null;be.guard=g&&g[0]||null;be.results=res||[];beHydrate();
   xp.sub=!!(acc&&acc.subscribed);
   Object.keys(CONTENT).forEach(k=>{if(CONTENT[k]&&(CONTENT[k].locked||xp.sub))delete CONTENT[k];});
   if(isMinor()){parent.status=(acc&&acc.allowed)?'verified':(be.guard&&be.guard.status==='pending'?'pending':'none');if(be.guard&&be.guard.parent_email)parent.email=be.guard.parent_email;}
@@ -1674,7 +1675,7 @@ async function beAfterPayment(){
 async function beRecordResult(){
   try{const a={scn:tr.st.scn,pref:tr.st.pref,refl:{energy:tr.st.refl.energy,more:tr.st.refl.more}};
     await beFn('submit-result',{profession:slugOf(tr.name),answers:a});
-    be.results=await beReq('/rest/v1/latest_results?select=profession,fit,interest,match,created_at&order=created_at.desc').catch(()=>be.results);}catch(e){}
+    be.results=await beReq('/rest/v1/latest_results?select=profession,fit,interest,match,created_at&order=created_at.desc').catch(()=>be.results);beHydrate();}catch(e){try{console.warn('Result not saved:',e&&e.message||e);}catch(x){}}
 }
 const slugOf=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 async function beExport(){
