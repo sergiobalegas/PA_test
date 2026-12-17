@@ -2314,7 +2314,7 @@ document.addEventListener('submit',e=>{
     if(keys.length){const el=document.getElementById(keys[0]==='code'?'pf-code':'pf-email');if(el)el.focus();return;}
     showErr=false;
     if(kind==='email'){
-      if(BE_ON()){if(beBusy)return;beBusy=true;beSendCode(profile.email).then(()=>{beBusy=false;authStage='code';codeVal='';errs={};renderAuth(true);toast(_t('We sent a code to your email.'));}).catch(()=>{beBusy=false;toast(_t('Could not send the code. Check the email address and try again.'));});return;}
+      if(BE_ON()){if(beBusy)return;beBusy=true;beSendCode(profile.email).then(()=>{beBusy=false;authStage='code';codeVal='';errs={};renderAuth(true);toast(_t('We sent a code to your email.'));}).catch(er=>{beBusy=false;const m=String((er&&er.message)||'');toast(/rate|too many|seconds|429/i.test(m+(er&&er.status))?_t('Too many codes requested. Wait a few minutes and try again.'):/not authorized|authorised|authorized/i.test(m)?_t('This address cannot receive codes yet while the site is being tested.'):_t('Could not send the code.')+' ('+m.slice(0,90)+')');});return;}
       authStage='code';codeVal='';errs={};renderAuth(true);toast(_t('Prototype: no email is sent. Any 6 digits work.'));return;}
     return verify();
   }
