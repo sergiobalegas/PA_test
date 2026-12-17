@@ -706,8 +706,8 @@ function authCard(){
       '<button class="btn" type="submit">'+_t('Continue')+'</button></form>';
   }
   return '<form class="form" id="af" novalidate>'+
-    '<p class="sent">'+_t('We sent a 6-digit code to')+' <b>'+esc(profile.email)+'</b>. <button class="linkbtn inline" type="button" data-act="changeemail">'+_t('Change')+'</button></p>'+
-    field('code',_t('Code'),'pf-code','<div class="code"><input id="pf-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" value="'+esc(codeVal)+'"></div>',0)+
+    '<p class="sent">'+_t('We sent a code to')+' <b>'+esc(profile.email)+'</b>. <button class="linkbtn inline" type="button" data-act="changeemail">'+_t('Change')+'</button></p>'+
+    field('code',_t('Code'),'pf-code','<div class="code"><input id="pf-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="00000000" value="'+esc(codeVal)+'"></div>',0)+
     '<div class="row"><button class="linkbtn" type="button" data-act="resend">'+_t('Resend code')+'</button></div></form>';
 }
 function renderAuth(focusIt){
@@ -817,7 +817,7 @@ function validate(kind){
   if(kind==='email'){
     if(!EMAIL_RE.test(profile.email.trim()))e.email=_t('Enter a valid email, like you@example.com.');
   }else if(kind==='code'){
-    if(!/^\d{6}$/.test(codeVal))e.code=_t('Enter the 6-digit code.');
+    if(!/^\d{6,8}$/.test(codeVal))e.code=_t('Enter the code from the email.');
   }else if(kind==='parent'){
     const pe=parent.email.trim();
     if(!EMAIL_RE.test(pe))e.pemail=_t('Enter a valid email, like parent@example.com.');
@@ -2268,10 +2268,10 @@ function onField(e){
   }
   if(t.id==='pf-code'){
     clearTimeout(autoT);
-    codeVal=t.value.replace(/\D/g,'').slice(0,6);
+    codeVal=t.value.replace(/\D/g,'').slice(0,8);
     if(t.value!==codeVal)t.value=codeVal;
     if(showErr){errs=validate('code');applyErrs();}
-    if(codeVal.length===6)autoT=setTimeout(verify,350);
+    if(codeVal.length===(BE_ON()?8:6))autoT=setTimeout(verify,350);
     return;
   }
   if(t.id==='pp-email'){parent.email=t.value;if(showErr){errs=validate('parent');applyErrs();}return;}
@@ -2314,7 +2314,7 @@ document.addEventListener('submit',e=>{
     if(keys.length){const el=document.getElementById(keys[0]==='code'?'pf-code':'pf-email');if(el)el.focus();return;}
     showErr=false;
     if(kind==='email'){
-      if(BE_ON()){if(beBusy)return;beBusy=true;beSendCode(profile.email).then(()=>{beBusy=false;authStage='code';codeVal='';errs={};renderAuth(true);toast(_t('We sent a 6-digit code to your email.'));}).catch(()=>{beBusy=false;toast(_t('Could not send the code. Check the email address and try again.'));});return;}
+      if(BE_ON()){if(beBusy)return;beBusy=true;beSendCode(profile.email).then(()=>{beBusy=false;authStage='code';codeVal='';errs={};renderAuth(true);toast(_t('We sent a code to your email.'));}).catch(()=>{beBusy=false;toast(_t('Could not send the code. Check the email address and try again.'));});return;}
       authStage='code';codeVal='';errs={};renderAuth(true);toast(_t('Prototype: no email is sent. Any 6 digits work.'));return;}
     return verify();
   }
