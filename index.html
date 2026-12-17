@@ -466,7 +466,7 @@ html.pfin body{opacity:0;animation:pfin .4s ease .12s both}
 <div class="progress" aria-hidden="true"><b id="bar"></b></div>
 <div class="backrow"><button class="iconback" id="back" type="button" aria-label="Back" hidden>&larr;</button></div>
 <main id="stage" tabindex="-1"><noscript><nav><a href="/PA_test/professions/">Professions A to Z</a> &middot; <a href="/PA_test/blog/">Blog</a></nav><h1>Find work and study that fits you.</h1><p>Profind.academy asks a few playful questions, suggests three areas that suit you, and lets you try a day in a profession. Please turn on JavaScript to use it.</p></noscript></main>
-<footer class="legal">&copy; <span id="yr">2026</span> Profind.academy &middot; Built with AI. <span class="ver">v1.3c &middot; 17 Dec 17:06 UTC</span></footer>
+<footer class="legal">&copy; <span id="yr">2026</span> Profind.academy &middot; Built with AI. <span class="ver">v1.3d &middot; 17 Dec 20:41 UTC</span></footer>
 <div class="cookie" id="cookie" role="dialog" aria-labelledby="ck-t" hidden><p id="ck-t"><b>Cookies</b><br>We use cookies to understand where visitors come from (analytics) and to show our ads to the right people (marketing). Both are optional and off until you choose. They are never used for people under 18. <a href="#" data-lg="cookies">Details</a></p>
 <div class="ckrow"><button class="sec" type="button" data-ck="none">Decline all</button><button class="btn" type="button" data-ck="all">Accept all</button></div>
 <button class="cklink" type="button" id="ck-more" aria-expanded="false" aria-controls="ck-panel">Choose what to allow</button>
@@ -1675,7 +1675,7 @@ async function beAfterPayment(){
 async function beRecordResult(){
   try{const a={scn:tr.st.scn,pref:tr.st.pref,refl:{energy:tr.st.refl.energy,more:tr.st.refl.more}};
     await beFn('submit-result',{profession:slugOf(tr.name),answers:a});
-    be.results=await beReq('/rest/v1/latest_results?select=profession,fit,interest,match,created_at&order=created_at.desc').catch(()=>be.results);beHydrate();}catch(e){try{console.warn('Result not saved:',e&&e.message||e);}catch(x){}}
+    be.results=await beReq('/rest/v1/latest_results?select=profession,fit,interest,match,created_at&order=created_at.desc').catch(()=>be.results);beHydrate();}catch(e){try{console.warn('Result not saved:',e&&e.message||e);}catch(x){}try{toast('Result not saved: '+String((e&&e.message)||e).slice(0,70)+(e&&e.status?' ('+e.status+')':''));}catch(x){}}
 }
 const slugOf=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 async function beExport(){
