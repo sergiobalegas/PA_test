@@ -402,6 +402,11 @@ p.lk{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:upperc
 @keyframes ping{70%{box-shadow:0 0 0 14px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .cap{font-size:.78rem;color:var(--muted)!important;margin:8px 0 0!important}.hotinfo{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--bg);min-height:78px}.hotinfo b{font-size:1.02rem}.hotinfo p{margin:6px 0 0;color:var(--fg)}
 .hintbtn{display:block;margin:10px 0 0}.hintbox{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--bg);font-size:.9rem;animation:fade .35s both}.hintbox b{color:var(--c);margin-right:4px}
+.inter{min-height:calc(100svh - 215px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;outline:none;padding:0 8px 36px}
+.iring{position:relative;width:104px;height:104px;margin-bottom:22px;animation:ipop .6s cubic-bezier(.2,.8,.2,1) both}.iring svg{width:100%;height:100%;transform:rotate(-90deg)}.iring circle{fill:none;stroke-width:6}.iring .ib{stroke:var(--line)}.iring .if{stroke:var(--c);stroke-linecap:round;animation:iring 1s .25s cubic-bezier(.3,.7,.2,1) both}.iring b{position:absolute;inset:0;display:grid;place-items:center;font:700 2.2rem/1 'Bricolage Grotesque','DM Sans',sans-serif;color:var(--c)}
+@keyframes iring{from{stroke-dashoffset:var(--from)}to{stroke-dashoffset:var(--to)}}.iring .if{stroke-dashoffset:var(--to)}@keyframes ipop{from{transform:scale(.6);opacity:0}}
+.inter h2{font:700 clamp(1.7rem,7vw,2.3rem)/1.15 'Bricolage Grotesque','DM Sans',sans-serif;margin:6px 0 10px;animation:fade .6s .45s both;text-wrap:balance}.inter .eyebrow{animation:fade .5s .35s both}.inter .isub{max-width:30ch;margin:0;color:var(--muted);animation:fade .6s .65s both;line-height:1.45}.inter .iact{margin:30px 0 0;width:min(100%,220px);animation:fade .6s 1s both}.inter .itap{margin:0;font-size:.82rem;font-style:italic;color:var(--muted);opacity:.8}.itimer{display:block;height:3px;border-radius:3px;margin-top:12px;background:var(--c);transform-origin:left;animation:itime linear 1s both;animation-delay:1s;opacity:.55}@keyframes itime{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.bighero{margin:6px 0 14px;padding:18px 16px;border-radius:16px;text-align:center;background:color-mix(in srgb,var(--c) 12%,var(--bg));animation:fade .6s .1s both}.bighero b{display:block;font:700 clamp(2rem,9vw,2.8rem)/1.05 'Bricolage Grotesque','DM Sans',sans-serif;color:var(--c);margin-bottom:6px}.bighero span{display:block;font-size:.98rem;line-height:1.4}
 .dkind{font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c);margin:14px 0 6px}.dq{font:600 1.22rem/1.3 'Bricolage Grotesque','DM Sans',sans-serif;margin:0 0 14px}
 .gval{font:700 2.4rem/1 'Bricolage Grotesque',sans-serif;text-align:center;margin:12px 0 10px}.gval b{color:var(--c)}.gval{font-size:2.4rem}
 .rng{width:100%;margin:6px 0;accent-color:var(--c);height:28px}.gscale{display:flex;justify-content:space-between;font-size:.76rem;color:var(--muted);margin-bottom:6px}
@@ -1583,7 +1588,7 @@ addEventListener('pagehide',pfFlush);
 /* ---------- Backend connection (Supabase + server functions) ----------
    Off until PF_BACKEND.url is filled in: the app then runs as a prototype with simulated sign-in, payment and approvals.
    Only the PUBLIC project url and anon key go here. Secret keys live in the server functions and never in this file. */
-const PF_BACKEND={url:'',anonKey:''};
+const PF_BACKEND={"url": "https://rrybgiozalrrjkwwlcog.supabase.co", "anonKey": "sb_publishable_p2WoF5Ry_3gizs0jLwqxXw_BiIp1t5U"};
 try{if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){const t=JSON.parse(localStorage.getItem('pf-be-test')||'null');if(t&&t.url)Object.assign(PF_BACKEND,t);}}catch(e){}
 const BE_ON=()=>!!PF_BACKEND.url;
 const be={sess:null,uid:null,sub:null,guard:null,results:[],acc:null,mapName:{}};
@@ -1591,7 +1596,7 @@ try{be.sess=JSON.parse(localStorage.getItem('pf-sess')||'null');}catch(e){}
 function beSave(){try{if(be.sess)localStorage.setItem('pf-sess',JSON.stringify(be.sess));else localStorage.removeItem('pf-sess');}catch(e){}}
 async function beRaw(path,o){
   o=o||{};const h=Object.assign({apikey:PF_BACKEND.anonKey,'Content-Type':'application/json'},o.headers||{});
-  h.Authorization='Bearer '+((o.anon?null:be.sess&&be.sess.access_token)||PF_BACKEND.anonKey);
+  {const tk=(o.anon?null:be.sess&&be.sess.access_token)||(/^sb_/.test(PF_BACKEND.anonKey)?null:PF_BACKEND.anonKey);if(tk)h.Authorization='Bearer '+tk;}
   return fetch(PF_BACKEND.url+path,{method:o.method||'GET',headers:h,body:o.body===undefined?undefined:JSON.stringify(o.body),keepalive:!!o.keepalive});
 }
 async function beReq(path,o){
@@ -1751,12 +1756,33 @@ function startTryNow(name,resume){
 function trRender(scroll){render(true);if(scroll!==false)window.scrollTo(0,0);const f=stage.querySelector('[data-focus]');if(f)f.focus({preventScroll:true});const bi=stage.querySelector('.tprog i');if(bi){requestAnimationFrame(()=>requestAnimationFrame(()=>{bi.style.transform=_t('scaleX(')+bi.dataset.to+')';}));}
   tr.inKind='';tr.prev=undefined;
   if(tr.steps[tr.i]==='res'){animRing();prepShare();if(BE_ON()&&signedIn&&!tr.rec){tr.rec=true;beRecordResult();}}}
+const CHAP={hook:'discover',learn:'basics',dyk:'dyk',day:'day',hot:'hands',rev:'hands',tune:'hands',match:'hands',scn:'decide',ord:'decide',sort:'decide',pref:'style',refl:'checkin',res:'result'};
+const chapOf=k=>CHAP[k.replace(/\d$/,'')];
+function chapList(){const o=[];tr.steps.forEach(k=>{const c=chapOf(k);if(c!=='discover'&&o.indexOf(c)<0)o.push(c);});return o;}
+function dayTitleTxt(){const c=tr.c;return c.dayTitle||(I18N.cur==='en'?_t('A day as ')+articleOf(tr.name)+' '+lcName(tr.name):_t('A day as ')+_t(tr.name).toLowerCase());}
+function interHtml(ch,col){
+  const L=chapList().filter(x=>x!=='result'),idx=L.indexOf(ch),tot=L.length,isRes=ch==='result';
+  const T={basics:[_t('The basics'),_t('What the job is, how it works, and the words people use.')],dyk:[_t('Did you know?'),_t('Test your instincts. Guess first, then find out what surprises almost everyone.')],day:[dayTitleTxt(),tr.c.dayIntro||_t('Follow the hours, from the first task to the last.')],hands:[_t('Hands on'),_t('Use the tools, set the numbers and see how it really works.')],decide:[_t('Make the call'),_t('Real situations with no perfect answer. Your choices shape your result.')],style:[_t('How does it feel?'),_t('A few questions about you, not about the job.')],checkin:[_t('Check-in'),_t('Look back at what you just tried.')],result:[_t('Your result'),_t('Putting your experience card together.')]};
+  const t=T[ch]||['',''],C=2*Math.PI*44,frac=isRes?1:(idx+1)/tot;
+  return '<section class="scene tryp" style="--c:'+col+'"><div class="inter" tabindex="0" role="status" aria-live="polite"><div class="iring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ib" cx="50" cy="50" r="44"/><circle class="if" cx="50" cy="50" r="44" style="stroke-dasharray:'+C.toFixed(1)+';--from:'+C.toFixed(1)+';--to:'+(C*(1-frac)).toFixed(1)+'"/></svg><b>'+(isRes?'&#10003;':idx+1)+'</b></div><p class="eyebrow">'+(isRes?_t('Almost there'):_t('Chapter')+' '+(idx+1)+' '+_t('of')+' '+tot)+'</p><h2>'+esc(t[0])+'</h2><p class="isub">'+esc(t[1])+'</p><div class="iact"><p class="itap">'+_t('Click anywhere to continue')+'</p><i class="itimer" style="animation-duration:'+(isRes?1800:4000)+'ms" aria-hidden="true"></i></div></div></section>';
+}
+function showInter(ch,done){
+  const me=tr,tok=(tr.itok=(tr.itok||0)+1);
+  stage.innerHTML=interHtml(ch,areaCol(AREAS.find(x=>x.id===tr.area)));window.scrollTo(0,0);
+  const el=stage.querySelector('.inter');let fin=false;
+  const go=()=>{if(fin||me!==tr||tr.itok!==tok||step!==S_TRY)return;fin=true;done();};
+  stage.addEventListener('click',go,{once:true});el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+  try{el.focus({preventScroll:true});}catch(e){}
+  setTimeout(go,ch==='result'?2800:5000);
+}
 function trGoto(n){
   const from=STAGES[trKey()],nk=tr.steps[n].replace(/\d$/,''),same=STAGES[nk]===from&&nk!=='res',st=stage.querySelector('.tstage');
+  const inter=n>tr.i&&chapOf(tr.steps[tr.i])!==chapOf(tr.steps[n]);
   tr.prev=tr.i;
-  const done=()=>{tr.i=n;tr.inKind=same?'slide':'fade';trRender();};
-  if(!st||matchMedia('(prefers-reduced-motion: reduce)').matches)return done();
-  st.classList.add(same?'out-slide':'out-fade');setTimeout(done,200);
+  const done=()=>{tr.i=n;tr.inKind=(same&&!inter)?'slide':'fade';trRender();};
+  const run=()=>inter?showInter(chapOf(tr.steps[n]),done):done();
+  if(!st||matchMedia('(prefers-reduced-motion: reduce)').matches)return run();
+  st.classList.add(same?'out-slide':'out-fade');setTimeout(run,200);
 }
 function trPatch(){
   const card=stage.querySelector('.tcard');if(!card)return trRender(false);
@@ -1810,7 +1836,7 @@ function learnHtml(col){
 let swapT=0;
 function swapIn(id,html,dir,cb){
   const el=document.getElementById(id);if(!el)return;
-  const put=()=>{const e2=document.getElementById(id);if(!e2)return;e2.classList.remove('fromr','froml','fade','outl','outr');e2.innerHTML=html;void e2.offsetWidth;e2.classList.add(dir>0?'fromr':dir<0?'froml':'fade');cb&&cb();};
+  const put=()=>{const e2=document.getElementById(id);if(!e2)return;e2.classList.remove('fromr','froml','fade','outl','outr');e2.innerHTML=html;if(dir){void e2.offsetWidth;e2.classList.add(dir>0?'fromr':'froml');}cb&&cb();};
   clearTimeout(swapT);
   if(!dir||matchMedia('(prefers-reduced-motion: reduce)').matches){put();return;}
   el.classList.remove('fromr','froml','fade');el.classList.add(dir>0?'outl':'outr');
@@ -1822,7 +1848,7 @@ function tryView(){
   let body='',title='',noNext=false,nextLabel=_t('Continue');
   if(key==='hook'){
     title=c.hook.title;
-    body=pic(tr.name,col,'',true)+'<p class="tsub">'+esc(c.hook.sub)+'</p><div class="flips">'+c.hook.cards.map((f,j)=>'<button type="button" class="flip'+(s.hook[j]?' on':'')+_t('" data-tr="flip" data-v="')+j+_t('" aria-pressed="')+!!s.hook[j]+'"><span class="fi"><span class="fr"><b>'+esc(f[0])+'</b><small>'+_t('Tap to reveal')+'</small></span><span class="bk">'+esc(f[1])+'</span></span></button>').join('')+'</div>';
+    body=pic(tr.name,col,'',true)+(c.hook.big?'<div class="bighero"><b>'+esc(c.hook.big[0])+'</b><span>'+esc(c.hook.big[1])+'</span></div>':'')+'<p class="tsub">'+esc(c.hook.sub)+'</p><div class="flips">'+c.hook.cards.map((f,j)=>'<button type="button" class="flip'+(s.hook[j]?' on':'')+_t('" data-tr="flip" data-v="')+j+_t('" aria-pressed="')+!!s.hook[j]+'"><span class="fi"><span class="fr"><b>'+esc(f[0])+'</b><small>'+_t('Tap to reveal')+'</small></span><span class="bk">'+esc(f[1])+'</span></span></button>').join('')+'</div>';
   }else if(key==='learn'){
     title=c.learn.title;body='<div class="sw" id="sw">'+learnHtml(col)+'</div>';
   }else if(key==='day'){
