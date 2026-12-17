@@ -109,7 +109,7 @@ h2.q{font-size:clamp(1.7rem,4.8vw,2.7rem);max-width:20ch;margin-inline:auto}
 .btn{font:inherit;font-weight:600;background:var(--fg);color:var(--bg);border:0;border-radius:999px;padding:14px 30px;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .25s}
 .btn.blue{background:var(--b6);color:#fff}
 .btn:hover:not(:disabled){transform:translateY(-2px)}
-.btn:disabled{opacity:.28;cursor:not-allowed}
+.btn:disabled{opacity:.28;cursor:not-allowed}.spin{display:inline-block;width:1em;height:1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:pfspin .7s linear infinite;vertical-align:-.15em;margin-right:.55em}@keyframes pfspin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.spin{animation-duration:2s}}.btn.loading:disabled{opacity:.85;cursor:progress}.authstat{display:flex;align-items:center;justify-content:center;margin:10px 0 0;font-weight:600;color:var(--muted)}.form.busy .linkbtn,.form.busy .field{pointer-events:none}.form.busy .linkbtn{opacity:.45}.form.authin{animation:fromr .35s cubic-bezier(.2,.8,.2,1) both}
 .linkbtn{font:inherit;font-size:.9rem;font-weight:500;background:none;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 4px}
 .linkbtn:hover{color:var(--fg)}
 .linkbtn.inline{padding:0 2px;font-size:inherit}
@@ -401,7 +401,7 @@ p.lk{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:upperc
 .hs.seen{background:var(--c);animation:none}.hs.cur{outline:3px solid var(--fg);outline-offset:2px}
 @keyframes ping{70%{box-shadow:0 0 0 14px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .cap{font-size:.78rem;color:var(--muted)!important;margin:8px 0 0!important}.hotinfo{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--bg);min-height:78px}.hotinfo b{font-size:1.02rem}.hotinfo p{margin:6px 0 0;color:var(--fg)}
-.hintbtn{display:block;margin:10px 0 0}.hintbox{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--bg);font-size:.9rem;animation:fade .35s both}.hintbox b{color:var(--c);margin-right:4px}
+.hintbtn{margin:12px 0 0}.abtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:600;border-radius:999px;cursor:pointer;min-height:44px;padding:10px 20px;transition:transform .2s,background .2s,box-shadow .2s}.abtn:active{transform:scale(.97)}.abtn svg{flex:none}.abtn.check{background:color-mix(in srgb,var(--c) 12%,var(--bg));border:1.5px solid var(--c);color:color-mix(in srgb,var(--c) 70%,var(--fg))}.abtn.check:hover{background:color-mix(in srgb,var(--c) 22%,var(--bg))}.abtn.hint{background:color-mix(in srgb,#F5B301 17%,var(--bg));border:1px solid color-mix(in srgb,#F5B301 50%,var(--bg));color:color-mix(in srgb,#8a5a00 65%,var(--fg));font-size:.9rem;min-height:40px;padding:8px 16px}.abtn.hint:hover{background:color-mix(in srgb,#F5B301 27%,var(--bg))}.btn.go{display:inline-flex;align-items:center;justify-content:center;gap:10px}.btn.go svg{transition:transform .25s}.btn.go:hover svg{transform:translateX(3px)}.hintbox{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--bg);font-size:.9rem;animation:fade .35s both}.hintbox b{color:var(--c);margin-right:4px}
 .inter{min-height:calc(100svh - 215px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;outline:none;padding:0 8px 36px}
 .iring{position:relative;width:104px;height:104px;margin-bottom:22px;animation:ipop .6s cubic-bezier(.2,.8,.2,1) both}.iring svg{width:100%;height:100%;transform:rotate(-90deg)}.iring circle{fill:none;stroke-width:6}.iring .ib{stroke:var(--line)}.iring .if{stroke:var(--c);stroke-linecap:round;animation:iring 1s .25s cubic-bezier(.3,.7,.2,1) both}.iring b{position:absolute;inset:0;display:grid;place-items:center;font:700 2.2rem/1 'Bricolage Grotesque','DM Sans',sans-serif;color:var(--c)}
 @keyframes iring{from{stroke-dashoffset:var(--from)}to{stroke-dashoffset:var(--to)}}.iring .if{stroke-dashoffset:var(--to)}@keyframes ipop{from{transform:scale(.6);opacity:0}}
@@ -466,7 +466,7 @@ html.pfin body{opacity:0;animation:pfin .4s ease .12s both}
 <div class="progress" aria-hidden="true"><b id="bar"></b></div>
 <div class="backrow"><button class="iconback" id="back" type="button" aria-label="Back" hidden>&larr;</button></div>
 <main id="stage" tabindex="-1"><noscript><nav><a href="/PA_test/professions/">Professions A to Z</a> &middot; <a href="/PA_test/blog/">Blog</a></nav><h1>Find work and study that fits you.</h1><p>Profind.academy asks a few playful questions, suggests three areas that suit you, and lets you try a day in a profession. Please turn on JavaScript to use it.</p></noscript></main>
-<footer class="legal">&copy; <span id="yr">2026</span> Profind.academy &middot; Built with AI. <span class="ver">v1.3d &middot; 17 Dec 20:41 UTC</span></footer>
+<footer class="legal">&copy; <span id="yr">2026</span> Profind.academy &middot; Built with AI. <span class="ver">v1.3f &middot; 17 Dec 21:33 UTC</span></footer>
 <div class="cookie" id="cookie" role="dialog" aria-labelledby="ck-t" hidden><p id="ck-t"><b>Cookies</b><br>We use cookies to understand where visitors come from (analytics) and to show our ads to the right people (marketing). Both are optional and off until you choose. They are never used for people under 18. <a href="#" data-lg="cookies">Details</a></p>
 <div class="ckrow"><button class="sec" type="button" data-ck="none">Decline all</button><button class="btn" type="button" data-ck="all">Accept all</button></div>
 <button class="cklink" type="button" id="ck-more" aria-expanded="false" aria-controls="ck-panel">Choose what to allow</button>
@@ -710,10 +710,16 @@ function authCard(){
     field('code',_t('Code'),'pf-code','<div class="code"><input id="pf-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="00000000" value="'+esc(codeVal)+'"></div>',0)+
     '<div class="row"><button class="linkbtn" type="button" data-act="resend">'+_t('Resend code')+'</button></div></form>';
 }
+function authBusy(msg){
+  const f=document.getElementById('af');if(!f)return;f.classList.add('busy');
+  const b=f.querySelector('button[type=submit]');
+  if(b){b.disabled=true;b.classList.add('loading');b.innerHTML='<i class="spin" aria-hidden="true"></i><span>'+esc(msg)+'</span>';}
+  else{const i=f.querySelector('input');if(i)i.readOnly=true;let st=f.querySelector('.authstat');if(!st){st=document.createElement('p');st.className='authstat';st.setAttribute('role','status');f.insertBefore(st,f.querySelector('.row'));}st.innerHTML='<i class="spin" aria-hidden="true"></i><span>'+esc(msg)+'</span>';}
+}
 function renderAuth(focusIt){
   const box=modalOpen?modalBox:stage.querySelector('[data-auth]');
   if(!box)return;
-  box.innerHTML=authCard();
+  box.innerHTML=authCard();if(focusIt){const f=box.querySelector('#af');if(f)f.classList.add('authin');}
   if(focusIt){const el=document.getElementById(authStage==='code'?'pf-code':'pf-email');if(el)el.focus({preventScroll:true});}
 }
 let REASONS;const _rb_REASONS=()=>{REASONS=[['question',_t('Question about Profind')],['feedback',_t('Feedback or idea')],['problem',_t('Report a problem')],['account',_t('Account or subscription')],['partner',_t('School, partner or press')],['other',_t('Something else')]];
@@ -1001,7 +1007,7 @@ function afterDuels(){
 let beBusy=false,beSaved=false;
 function verify(){
   if(!BE_ON())return verifyProto();
-  clearTimeout(autoT);if(beBusy)return;beBusy=true;
+  clearTimeout(autoT);if(beBusy)return;beBusy=true;authBusy(_t('Signing you in…'));
   beVerify(profile.email,codeVal).then(()=>{beBusy=false;return beSignedIn();}).catch(()=>{beBusy=false;codeVal='';errs={code:_t('That code is not right or has expired.')};showErr=true;renderAuth(true);});
 }
 function verifyProto(){
@@ -1792,7 +1798,7 @@ function trPatch(){
   const pb=stage.querySelector('.tprog i'),nb=t.querySelector('.tprog i');if(pb&&nb)pb.style.transform=nb.style.transform;
 }
 function trNextLabel(){const k=tr.steps[tr.i];if(k==='dyk'){const n=tr.c.dyk.items.length;return tr.st.dyk.i>=n?_t('Continue'):tr.st.dyk.i===n-1?_t('See what I learned'):_t('Next');}if(k==='sort')return tr.st.sort.i>=tr.c.sort.cards.length-1?_t('Continue'):_t('Next card');return k==='refl2'?_t('See my result'):_t('Continue');}
-function trSync(){const w=document.getElementById('nxt');if(!w)return;const has=!!w.firstChild,ready=trReady();if(ready&&!has)w.innerHTML='<button class="btn" type="button" data-tr="next">'+trNextLabel()+'</button>';else if(!ready&&has)w.innerHTML='';}
+function trSync(){const w=document.getElementById('nxt');if(!w)return;const has=!!w.firstChild,ready=trReady();if(ready&&!has)w.innerHTML='<button class="btn go" type="button" data-tr="next"><span>'+trNextLabel()+'</span>'+IC('go')+'</button>';else if(!ready&&has)w.innerHTML='';}
 function trKey(){return tr.steps[tr.i].replace(/\d$/,'');}
 function trReady(){
   const k=tr.steps[tr.i],key=k.replace(/\d$/,''),s=tr.st,c=tr.c;
@@ -1913,6 +1919,7 @@ function tryView(){
   return '<section class="scene tryp" style="--c:'+col+'">'+head+'<div class="tcard">'+body+foot+'</div></div></section>';
 }
 const nf=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+function dykOrd(i,n){const s=tr.st.dyk;s.po=s.po||{};if(!s.po[i]||s.po[i].length!==n)s.po[i]=rperm(n);return s.po[i];}
 function dykHtml(){
   const D=tr.c.dyk,s=tr.st.dyk,n=D.items.length,i=s.i;
   const dots='<div class="dots" aria-hidden="true">'+D.items.map((x,j)=>'<i class="'+(j<=Math.min(i,n-1)?'on':'')+'"></i>').join('')+'</div>';
@@ -1926,20 +1933,21 @@ function dykHtml(){
     const v=s.v[i]!==undefined?s.v[i]:(it.start!==undefined?it.start:Math.round((it.min+it.max)/2/(it.step||1))*(it.step||1));
     const pc=x=>((x-it.min)/(it.max-it.min)*100).toFixed(1);
     h+='<div class="gval"><b id="gnum">'+nf(v)+'</b>'+u+'</div><input class="rng" type="range" id="grng" data-tr="gv" min="'+it.min+'" max="'+it.max+'" step="'+(it.step||1)+'" value="'+v+'" aria-label="'+esc(it.q)+'"'+(a?' disabled':'')+'><div class="gscale"><span>'+nf(it.min)+'</span><span>'+nf(it.max)+u+'</span></div>';
-    if(!a)h+='<div class="pm-actions"><button class="btn small" type="button" data-tr="glock">'+_t('Lock in my guess')+'</button></div>';
+    if(!a)h+='<div class="pm-actions"><button class="abtn check" type="button" data-tr="glock">'+IC('lock')+_t('Lock in my guess')+'</button></div>';
     else h+='<div class="gtrack" aria-hidden="true"><i class="gm you" style="left:'+pc(a.v)+'%"></i><i class="gm real" style="left:'+pc(it.a)+'%"></i></div><div class="glg"><span><i class="you"></i>'+_t('You')+' '+nf(a.v)+'</span><span><i class="real"></i>'+_t('Real')+' '+nf(it.a)+u+'</span></div>';
   }else if(it.t==='myth'){
     h+='<div class="two">'+[_t('Fact'),_t('Myth')].map((l,m)=>'<button class="opt'+(a&&a.c===m?' pick':'')+(a&&m===(it.a?0:1)?' right':'')+'" type="button" data-tr="dopt" data-v="'+m+'"'+(a?' disabled':'')+'>'+l+'</button>').join('')+'</div>';
   }else if(it.t==='more'){
     const mx=Math.max(it.o[0][1],it.o[1][1]);
-    h+='<div class="two more">'+it.o.map((o,m)=>'<button class="opt'+(a&&a.c===m?' pick':'')+(a&&it.o[m][1]===mx?' right':'')+'" type="button" data-tr="dopt" data-v="'+m+'"'+(a?' disabled':'')+'><span>'+esc(o[0])+'</span>'+(a?'<em class="mbar"><u style="width:'+(o[1]/mx*100).toFixed(1)+'%"></u></em><b>'+nf(o[1])+u+'</b>':'')+'</button>').join('')+'</div>';
+    h+='<div class="two more">'+dykOrd(i,it.o.length).map(m=>{const o=it.o[m];return '<button class="opt'+(a&&a.c===m?' pick':'')+(a&&it.o[m][1]===mx?' right':'')+'" type="button" data-tr="dopt" data-v="'+m+'"'+(a?' disabled':'')+'><span>'+esc(o[0])+'</span>'+(a?'<em class="mbar"><u style="width:'+(o[1]/mx*100).toFixed(1)+'%"></u></em><b>'+nf(o[1])+u+'</b>':'')+'</button>';}).join('')+'</div>';
   }else{
-    h+='<div class="plans" role="radiogroup">'+it.o.map((o,m)=>'<button class="opt'+(a&&a.c===m?' pick':'')+(a&&m===it.a?' right':'')+'" type="button" data-tr="dopt" data-v="'+m+'"'+(a?' disabled':'')+'>'+esc(o)+'</button>').join('')+'</div>';
+    h+='<div class="plans" role="radiogroup">'+dykOrd(i,it.o.length).map(m=>{const o=it.o[m];return '<button class="opt'+(a&&a.c===m?' pick':'')+(a&&m===it.a?' right':'')+'" type="button" data-tr="dopt" data-v="'+m+'"'+(a?' disabled':'')+'>'+esc(o)+'</button>';}).join('')+'</div>';
   }
   if(a)h+='<div class="fb '+(a.ok?'good':'')+'"><b>'+(a.ok?(it.t==='guess'?(a.exact?_t('Spot on! '):_t('Close! ')):_t('Right. ')):(it.t==='guess'?_t('Not quite. '):_t('Surprise! ')))+'</b>'+esc(it.f)+'</div>';
   return h;
 }
-const hintHtml=(h,on,act)=>h?(on?'<div class="hintbox"><b>'+_t('Hint')+'</b> '+esc(h)+'</div>':'<button type="button" class="linkbtn hintbtn" data-tr="'+act+'">'+_t('Need a hint?')+'</button>'):'';
+const IC=n=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+({bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',check:'<path d="M20 6 9 17l-5-5"/>',again:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',go:'<path d="M5 12h14M13 6l6 6-6 6"/>'}[n]||'')+'</svg>';
+const hintHtml=(h,on,act)=>h?(on?'<div class="hintbox"><b>'+_t('Hint')+'</b> '+esc(h)+'</div>':'<button type="button" class="abtn hint hintbtn" data-tr="'+act+'">'+IC('bulb')+_t('Need a hint?')+'</button>'):'';
 function tuneHtml(){
   const T=tr.c.tune,s=tr.st.tune;
   const pc=(d,x)=>((x-d.min)/(d.max-d.min)*100).toFixed(1);
@@ -1951,7 +1959,7 @@ function tuneHtml(){
   const all=T.dials.every((d,j)=>st(d,s.v[j])==='ok');
   if(s.shown&&all&&T.win)h+='<div class="fb good dres"><b>'+_t('Dialled in. ')+'</b>'+esc(T.win)+'</div>';
   h+=hintHtml(T.hint,s.hint,'thint');
-  h+='<div class="pm-actions"><button class="btn small" type="button" data-tr="tcheck">'+(s.checked?_t('Check again'):_t('Check my settings'))+'</button></div>';
+  h+='<div class="pm-actions"><button class="abtn check" type="button" data-tr="tcheck">'+IC(s.checked?'again':'check')+(s.checked?_t('Check again'):_t('Check my settings'))+'</button></div>';
   return h;
 }
 function matchHtml(){
@@ -2329,7 +2337,7 @@ document.addEventListener('submit',e=>{
     if(keys.length){const el=document.getElementById(keys[0]==='code'?'pf-code':'pf-email');if(el)el.focus();return;}
     showErr=false;
     if(kind==='email'){
-      if(BE_ON()){if(beBusy)return;beBusy=true;beSendCode(profile.email).then(()=>{beBusy=false;authStage='code';codeVal='';errs={};renderAuth(true);toast(_t('We sent a code to your email.'));}).catch(er=>{beBusy=false;const m=String((er&&er.message)||'');toast(/rate|too many|seconds|429/i.test(m+(er&&er.status))?_t('Too many codes requested. Wait a few minutes and try again.'):/not authorized|authorised|authorized/i.test(m)?_t('This address cannot receive codes yet while the site is being tested.'):_t('Could not send the code.')+' ('+m.slice(0,90)+')');});return;}
+      if(BE_ON()){if(beBusy)return;beBusy=true;authBusy(_t('Sending your code…'));beSendCode(profile.email).then(()=>{beBusy=false;authStage='code';codeVal='';errs={};renderAuth(true);toast(_t('We sent a code to your email.'));}).catch(er=>{beBusy=false;const m=String((er&&er.message)||'');toast(/rate|too many|seconds|429/i.test(m+(er&&er.status))?_t('Too many codes requested. Wait a few minutes and try again.'):/not authorized|authorised|authorized/i.test(m)?_t('This address cannot receive codes yet while the site is being tested.'):_t('Could not send the code.')+' ('+m.slice(0,90)+')');});return;}
       authStage='code';codeVal='';errs={};renderAuth(true);toast(_t('Prototype: no email is sent. Any 6 digits work.'));return;}
     return verify();
   }
