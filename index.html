@@ -311,7 +311,7 @@ span.balloon{cursor:default;pointer-events:none}
 .fact dd{margin:0;font-weight:500;text-align:right;overflow-wrap:anywhere;min-width:0}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:520px;margin:0 auto}
 .chip{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.95rem;color:var(--muted)}
-.sec{font:inherit;font-weight:600;background:none;border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:12px 26px;cursor:pointer}
+.sec .ri{vertical-align:-3px;margin-right:8px}.sec{font:inherit;font-weight:600;background:none;border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:12px 26px;cursor:pointer}
 .toast{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(22px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:12px 20px;border-radius:18px;font-size:.9rem;max-width:calc(100% - 32px);z-index:60;text-align:center;opacity:0;transform:translateY(18px);transition:opacity .35s ease,transform .4s cubic-bezier(.2,.8,.2,1)}
 .toast.show{opacity:1;transform:none}
 
@@ -466,13 +466,13 @@ html.pfin body{opacity:0;animation:pfin .4s ease .12s both}
 <div class="progress" aria-hidden="true"><b id="bar"></b></div>
 <div class="backrow"><button class="iconback" id="back" type="button" aria-label="Back" hidden>&larr;</button></div>
 <main id="stage" tabindex="-1"><noscript><nav><a href="/PA_test/professions/">Professions A to Z</a> &middot; <a href="/PA_test/blog/">Blog</a></nav><h1>Find work and study that fits you.</h1><p>Profind.academy asks a few playful questions, suggests three areas that suit you, and lets you try a day in a profession. Please turn on JavaScript to use it.</p></noscript></main>
-<footer class="legal">&copy; <span id="yr">2026</span> Profind.academy &middot; Built with AI. <span class="ver">v1.3f &middot; 17 Dec 21:33 UTC</span></footer>
-<div class="cookie" id="cookie" role="dialog" aria-labelledby="ck-t" hidden><p id="ck-t"><b>Cookies</b><br>We use cookies to understand where visitors come from (analytics) and to show our ads to the right people (marketing). Both are optional and off until you choose. They are never used for people under 18. <a href="#" data-lg="cookies">Details</a></p>
+<footer class="legal">&copy; <span id="yr">2026</span> Profind.academy &middot; Built with AI. <span class="ver">v1.3j &middot; 18 Dec 21:32 UTC</span></footer>
+<div class="cookie" id="cookie" role="dialog" aria-labelledby="ck-t" hidden><p id="ck-t"><b>Cookies</b><br>We use cookies for analytics and marketing. They are optional and off until you choose. <a href="#" data-lg="cookies">Details</a></p>
 <div class="ckrow"><button class="sec" type="button" data-ck="none">Decline all</button><button class="btn" type="button" data-ck="all">Accept all</button></div>
 <button class="cklink" type="button" id="ck-more" aria-expanded="false" aria-controls="ck-panel">Choose what to allow</button>
 <div class="ckpanel" id="ck-panel" hidden><label class="cksw"><input type="checkbox" checked disabled><span><b>Necessary</b> Log-in, your cookie choice, light or dark mode. Always on.</span></label>
-<label class="cksw"><input type="checkbox" id="ck-a"><span><b>Analytics</b> Which channels and pages bring visitors.</span></label>
-<label class="cksw"><input type="checkbox" id="ck-m"><span><b>Marketing</b> Measuring and showing our ads on other sites.</span></label>
+<label class="cksw"><input type="checkbox" id="ck-a"><span><b>Analytics</b> Which channels and pages bring visitors. May also be used for marketing.</span></label>
+<label class="cksw"><input type="checkbox" id="ck-m"><span><b>Marketing</b> Measuring and showing our ads on other sites. May also be used for analytics.</span></label>
 <button class="sec" type="button" data-ck="save" style="width:100%;min-height:46px;margin-top:6px">Save my choices</button></div></div>
 
 <div class="overlay" id="modal" hidden>
@@ -910,7 +910,7 @@ function meView(){
   const dob=(profile.day&&profile.month&&profile.year)?profile.day+' '+MONTHS[+profile.month-1]+' '+profile.year:'';
   const rows=[[_t('Email'),profile.email],[_t('Country'),ctry],[_t('Date of birth'),dob],[_t('Found us via'),src]].filter(r=>r[1]);
   const facts=rows.map(r=>'<div class="fact"><dt>'+r[0]+'</dt><dd>'+esc(r[1]===profile.email?noLink(r[1]):r[1])+'</dd></div>').join('');
-  return '<section class="scene"><p class="eyebrow">'+_t('Profile')+'</p><h2 class="q" tabindex="-1">'+(name?esc(name):_t('Your profile'))+'</h2>'+(facts?'<dl class="facts">'+facts+'</dl>':'')+(profileDone?'':'<p class="lede" style="margin-bottom:24px">'+_t('Add a few details so we can tailor your suggestions.')+'</p><button class="btn blue" data-act="completeprofile" type="button">'+_t('Complete profile')+'</button>')+(be.results.length?'<h3 class="mrh">'+_t('Your results')+'</h3><ul class="mres">'+be.results.map(r=>{const nm=beNameOf(r.profession);return '<li><span>'+esc(nm)+'</span><b>'+r.match+'%</b><button class="try" type="button" data-try="'+esc(nm)+'">'+_t('Try again')+'</button></li>';}).join('')+'</ul>':'')+'<div class="settings"><div class="srow"><span id="lb-th">'+_t('Appearance')+'</span><div class="schips" role="radiogroup" aria-labelledby="lb-th">'+[['auto',_t('System')],['light',_t('Light')],['dark',_t('Dark')]].map(t=>'<button type="button" role="radio" aria-checked="'+(theme===t[0])+_t('" data-theme-set="')+t[0]+'">'+t[1]+'</button>').join('')+'</div></div>'+(LANGS.length>1?'<div class="srow"><span>'+_t('Language')+'</span><div class="sdd">'+dd('set-lang','lang',_t('Language'),LANGS,{right:true})+'</div></div>':'')+'<div class="srow"><span>'+_t('Subscription')+'</span><button type="button" class="subst'+(xp.sub?' on':'')+'" data-act="managesub" aria-haspopup="dialog">'+(xp.sub?_t('Active'):_t('Inactive'))+'</button></div></div><div class="foot2"><button class="btn" data-act="savesettings" type="button">'+_t('Save')+'</button><button class="sec" data-act="logout" type="button">'+_t('Log out')+'</button></div><div class="mydata"><button class="linkbtn danger'+(delArmed?' armed':'')+'" type="button" data-act="deleteacct">'+(delArmed?_t('Tap again to delete everything'):_t('Delete my account'))+'</button></div></section>';
+  return '<section class="scene"><p class="eyebrow">'+_t('Profile')+'</p><h2 class="q" tabindex="-1">'+(name?esc(name):_t('Your profile'))+'</h2>'+(facts?'<dl class="facts">'+facts+'</dl>':'')+(profileDone?'':'<p class="lede" style="margin-bottom:24px">'+_t('Add a few details so we can tailor your suggestions.')+'</p><button class="btn blue" data-act="completeprofile" type="button">'+_t('Complete profile')+'</button>')+''+'<div class="settings"><div class="srow"><span id="lb-th">'+_t('Appearance')+'</span><div class="schips" role="radiogroup" aria-labelledby="lb-th">'+[['auto',_t('System')],['light',_t('Light')],['dark',_t('Dark')]].map(t=>'<button type="button" role="radio" aria-checked="'+(theme===t[0])+_t('" data-theme-set="')+t[0]+'">'+t[1]+'</button>').join('')+'</div></div>'+(LANGS.length>1?'<div class="srow"><span>'+_t('Language')+'</span><div class="sdd">'+dd('set-lang','lang',_t('Language'),LANGS,{right:true})+'</div></div>':'')+'<div class="srow"><span>'+_t('Subscription')+'</span><button type="button" class="subst'+(xp.sub?' on':'')+'" data-act="managesub" aria-haspopup="dialog">'+(xp.sub?_t('Active'):_t('Inactive'))+'</button></div></div><div class="foot2"><button class="btn" data-act="savesettings" type="button">'+_t('Save')+'</button><button class="sec" data-act="logout" type="button">'+_t('Log out')+'</button></div><div class="mydata"><button class="linkbtn danger'+(delArmed?' armed':'')+'" type="button" data-act="deleteacct">'+(delArmed?_t('Tap again to delete everything'):_t('Delete my account'))+'</button></div></section>';
 }
 
 function computeResults(){
@@ -939,7 +939,25 @@ function cover(a,idx){
   return '<div class="cover" style="--c:'+c+'"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+s+'</svg></div>';
 }
 /* Tab switch: the pill slides, the old list swipes out, the new one swipes in from the side the tab sits on. */
+/* Keep the list area the same height on both tabs: measure the taller of Professions/Studies once and hold it. */
+function lockLists(){
+  const lists=[...document.querySelectorAll('.card .list')];
+  if(!lists.length)return;
+  lists.forEach(u=>{u.style.minHeight='';});
+  let mx=0;
+  lists.forEach(u=>{
+    const a=AREAS.find(x=>x.id===u.closest('.card').querySelector('[data-area]').dataset.area);
+    const m=document.createElement('ul');m.className='list';
+    m.style.cssText='position:absolute;visibility:hidden;left:-9999px;top:0;pointer-events:none;width:'+u.getBoundingClientRect().width+'px';
+    document.body.appendChild(m);
+    ['pro','study'].forEach(k=>{m.innerHTML=listHtml(a,k);mx=Math.max(mx,m.getBoundingClientRect().height);});
+    m.remove();
+  });
+  lists.forEach(u=>{u.style.minHeight=Math.ceil(mx)+'px';});
+}
+let _lk;addEventListener('resize',()=>{clearTimeout(_lk);_lk=setTimeout(lockLists,150);});
 function switchMode(btn){
+  lockLists();
   const id=btn.dataset.area,mode=btn.dataset.mode;
   if(modeOf(id)===mode)return;
   const a=AREAS.find(x=>x.id===id),card=btn.closest('.card'),seg=card.querySelector('.seg'),ul=card.querySelector('.list');
@@ -958,7 +976,6 @@ function switchMode(btn){
 function resultsView(){
   const ranks=[_t('Closest fit'),_t('Also strong'),_t('Worth a look')];
   const first=profile.name.trim().split(/\s+/)[0];
-  const lead=occ==='studying'?_t('Studies come first below, with the professions they lead to.'):_t('Professions come first below, with the studies that open the door.');
   const cards=computeResults().map((r,i)=>{
     const a=r.a,mode=modeOf(a.id);
     const traits=r.contrib.slice(0,2).map(c=>TRAITS[c[0]]);
@@ -968,7 +985,8 @@ function resultsView(){
     const items=listHtml(a,mode);
     return '<article class="card">'+cover(a,idx)+'<div class="card-top" style="--c:var(--b'+(a.fi+1)+')"><span class="dot"></span>'+ranks[i]+'</div><h3>'+_t(a.name)+'</h3><p class="why">'+why+'</p><div class="seg" data-on="'+mode+'"><i aria-hidden="true"></i><button type="button" data-area="'+a.id+_t('" data-mode="pro" aria-pressed="')+(mode==='pro')+'">'+_t('Professions')+'</button><button type="button" data-area="'+a.id+_t('" data-mode="study" aria-pressed="')+(mode==='study')+'">'+_t('Studies')+'</button></div><ul class="list">'+items+'</ul></article>';
   }).join('');
-  return '<section class="scene"><p class="eyebrow">'+_t('Your map')+''+(first?', '+esc(first):'')+'</p><h2 class="q" tabindex="-1">'+_t('Three areas that fit you')+'</h2><p class="lede" style="margin-bottom:0">'+lead+'</p><div class="cards">'+cards+'</div><div class="foot"><button class="sec" data-act="restart" type="button">'+_t('Start again')+'</button></div></section>';
+  setTimeout(lockLists,0);setTimeout(lockLists,600);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setTimeout(lockLists,0));
+  return '<section class="scene"><p class="eyebrow">'+_t('Your map')+''+(first?', '+esc(first):'')+'</p><h2 class="q" tabindex="-1">'+_t('Three areas that fit you')+'</h2><div class="cards">'+cards+'</div><div class="foot"><button class="sec" data-act="restart" type="button"><svg class="ri" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>'+_t('Start again')+'</button></div></section>';
 }
 
 /* ---------- App state ---------- */
@@ -1502,7 +1520,7 @@ function proImg(name,col){
   for(let i=0;i<3;i++)g+='<circle cx="'+(40+r()*320).toFixed(0)+_t('" cy="')+(20+r()*120).toFixed(0)+'" r="'+(55+r()*50).toFixed(0)+_t('" fill="')+col+_t('" opacity="')+(.16+r()*.2).toFixed(2)+'"/>';
   let d='';for(let i=0;i<14;i++)d+='<circle cx="'+(r()*400).toFixed(0)+_t('" cy="')+(r()*160).toFixed(0)+'" r="'+(1.5+r()*2.5).toFixed(1)+_t('" fill="#fff" opacity="')+(.35+r()*.5).toFixed(2)+'"/>';
   const k=(80+r()*60).toFixed(0);
-  return '<div class="pm-img" style="--c:'+col+_t('" role="img" aria-label="Illustration placeholder for ')+esc(name)+'"><svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+col+'" stop-opacity=".55"/><stop offset="1" stop-color="'+col+'" stop-opacity=".12"/></linearGradient></defs><rect width="400" height="160" fill="url(#pg)"/>'+g+'<path d="M0 '+k+' C90 '+(+k-36)+' 190 '+(+k+30)+' 400 '+(+k-14)+' V160 H0Z" fill="#fff" opacity=".22"/><path d="M0 '+(+k+26)+' C120 '+(+k-4)+' 250 '+(+k+52)+' 400 '+(+k+14)+' V160 H0Z" fill="#fff" opacity=".18"/>'+d+'</svg><span class="mono">'+esc(ini)+'</span></div>';
+  return '<div class="pm-img" style="--c:'+col+_t('" role="img" aria-label="Illustration for ')+esc(name)+'"><svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+col+'" stop-opacity=".55"/><stop offset="1" stop-color="'+col+'" stop-opacity=".12"/></linearGradient></defs><rect width="400" height="160" fill="url(#pg)"/>'+g+'<path d="M0 '+k+' C90 '+(+k-36)+' 190 '+(+k+30)+' 400 '+(+k-14)+' V160 H0Z" fill="#fff" opacity=".22"/><path d="M0 '+(+k+26)+' C120 '+(+k-4)+' 250 '+(+k+52)+' 400 '+(+k+14)+' V160 H0Z" fill="#fff" opacity=".18"/>'+d+'</svg><span class="mono">'+esc(ini)+'</span></div>';
 }
 function pmRender(){
   const a=AREAS.find(x=>x.id===pm.area),col=areaCol(a),pi=PI[pm.name];
@@ -1511,7 +1529,7 @@ function pmRender(){
     h='<p class="pm-area" style="--c:'+col+'"><i></i>'+esc(_t(a.name))+'</p><h3 id="pm-title" tabindex="-1">'+esc(_t(pm.name))+'</h3>'+proImg(pm.name,col)+'<p class="pm-tags" style="--c:'+col+'"><span>'+WLABEL[pi.w]+'</span><span>'+RLABEL[pi.r]+'</span><span>'+MLABEL[pi.m]+'</span>'+'</p><p class="pm-intro">'+esc(introOf(pm.name))+'</p>'+(xp.res[pm.name]?'<div class="pm-match" style="--c:'+col+'"><b>'+xp.res[pm.name].match+'%</b><span>'+_t('Your match')+'<small>'+_t('Style fit')+' '+xp.res[pm.name].fit+_t('% \u00B7 Interest ')+xp.res[pm.name].interest+'%</small></span></div>':'')+'<div class="pm-actions">'+
       '<button class="btn" type="button" data-pm="start">'+(xp.done[pm.name]?_t('Do it again'):_t('Start'))+'</button>'+'</div>';
   }else{
-    h='<h3 id="pm-title" tabindex="-1">'+(pm.mid?_t('Keep going with ')+esc(_t(pm.name)):_t('Unlock Profind.academy'))+'</h3><p class="sub">'+(pm.mid?_t('Unlock the rest of this profession and every other one. Cancel anytime.'):_t('Every profession in every area. Cancel anytime.'))+'</p><div class="plans" role="radiogroup" aria-label="'+_t('Plan')+'"><button class="plan" type="button" role="radio" aria-checked="'+(pm.plan==='year')+'" data-pm="plan" data-v="year"><span><b>'+_t('99&euro; / year')+'</b><small>'+_t('About 8.25&euro; a month')+'</small></span><span class="save">'+_t('Save 31%')+'</span></button><button class="plan" type="button" role="radio" aria-checked="'+(pm.plan==='month')+'" data-pm="plan" data-v="month"><span><b>'+_t('12&euro; / month')+'</b><small>'+_t('Cancel anytime')+'</small></span></button></div><div class="pm-actions"><button class="btn" type="button" data-pm="pay">'+_t('Continue')+'</button><button class="linkbtn" type="button" data-pm="back">'+_t('Not now')+'</button></div><p class="pm-meta">'+_t('Prototype: prices are placeholders and no payment is taken.')+'</p>';
+    h='<h3 id="pm-title" tabindex="-1">'+(pm.mid?_t('Keep going with ')+esc(_t(pm.name)):_t('Unlock Profind.academy'))+'</h3><p class="sub">'+(pm.mid?_t('Unlock the rest of this profession and every other one. Cancel anytime.'):_t('Every profession in every area. Cancel anytime.'))+'</p><div class="plans" role="radiogroup" aria-label="'+_t('Plan')+'"><button class="plan" type="button" role="radio" aria-checked="'+(pm.plan==='year')+'" data-pm="plan" data-v="year"><span><b>'+_t('99&euro; / year')+'</b><small>'+_t('About 8.25&euro; a month')+'</small></span><span class="save">'+_t('Save 31%')+'</span></button><button class="plan" type="button" role="radio" aria-checked="'+(pm.plan==='month')+'" data-pm="plan" data-v="month"><span><b>'+_t('12&euro; / month')+'</b><small>'+_t('Cancel anytime')+'</small></span></button></div><div class="pm-actions"><button class="btn" type="button" data-pm="pay">'+_t('Continue')+'</button><button class="linkbtn" type="button" data-pm="back">'+_t('Not now')+'</button></div>';
   }
   pmBox.innerHTML=h;
   const f=pmBox.querySelector('[data-focus]')||pmBox.querySelector('h3');if(f)f.focus({preventScroll:true});
@@ -1524,7 +1542,7 @@ pmEl.addEventListener('click',e=>{
   if(a==='plan'){pm.plan=b.dataset.v;return pmRender();}
   if(a==='back'){if(pm.mid)return pmClose();pm.stage='info';return pmRender();}
   if(a==='pay'&&BE_ON()){track('checkout_started',{plan:pm.plan,where:pm.mid?'lock':'unlock'});if(!signedIn){pmClose(true);return openModal();}return beCheckout(pm.plan==='year'?'year':'month');}
-  if(a==='pay'){track('subscribe_simulated',{plan:pm.plan,where:pm.mid?'lock':'unlock'});xp.sub=true;xpLocks();if(pm.mid){pmClose(true);toast(_t('Prototype: you are subscribed for testing. No payment was taken.'));return trGoto(Math.min(tr.steps.length-1,tr.i+1));}pm.stage='info';pmRender();return toast(_t('Prototype: you are subscribed for testing. No payment was taken.'));}
+  if(a==='pay'){track('subscribe_simulated',{plan:pm.plan,where:pm.mid?'lock':'unlock'});xp.sub=true;xpLocks();if(pm.mid){pmClose(true);toast(_t('You are subscribed. Enjoy every profession.'));return trGoto(Math.min(tr.steps.length-1,tr.i+1));}pm.stage='info';pmRender();return toast(_t('You are subscribed. Enjoy every profession.'));}
   if(a==='start'){
     if(!profileDone){pendingStart={name:pm.name,area:pm.area};pmClose(true);profileBack=false;track('profile_required_for_experience',{profession:pm.name});return go(S_PROFILE);}
     return startTry(pm.name);
@@ -2190,7 +2208,7 @@ stage.addEventListener('click',e=>{
     if(a==='deleteacct'){const dm=document.getElementById('delmodal');dm.hidden=false;document.body.style.overflow='hidden';dm.dataset.from='1';delFrom=act;document.getElementById('del-keep').focus();return;}
     if(a==='savesettings'){track('settings_saved',{theme:theme,lang:lang});try{localStorage.setItem('pf-theme',theme);localStorage.setItem('pf-lang',lang);}catch(x){}
       if(lang!==I18N.cur){const stage=document.getElementById('stage');stage.style.transition='opacity .15s';stage.style.opacity='0';return switchLang(lang).then(()=>{resetRun();go(0);stage.style.opacity='1';toast(_t('Saved'));}).catch(()=>{stage.style.opacity='1';pfSnap();location.reload();});}
-      navTo('explore');return toast(_t('Saved'));}
+      try{history.replaceState(null,'',location.pathname+location.search);}catch(x){}go(0);return toast(_t('Saved'));}
     if(a==='completeprofile'){profileBack=true;return go(S_PROFILE);}
     if(a==='gapprove')return guardianDecide(true);
     if(a==='gdecline')return guardianDecide(false);
