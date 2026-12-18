@@ -52,7 +52,7 @@ body{
 
 .top{flex-wrap:wrap;row-gap:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:960px;margin:0 auto;min-height:38px}
 .top .left{display:flex;align-items:center;gap:12px;min-width:0}
-.top .right{display:flex;align-items:center;gap:12px;min-width:0}
+.top .right{display:flex;align-items:center;gap:12px;min-width:0}.top .right{transition:opacity .45s ease,transform .5s cubic-bezier(.2,.8,.2,1)}.top .right.pend{opacity:0;transform:translateY(18px);pointer-events:none}@media (prefers-reduced-motion:reduce){.top .right{transition:opacity .2s}.top .right.pend{transform:none}}
 .logo{font-family:var(--display);font-weight:700;font-size:1.3rem;display:flex;align-items:center;gap:8px;letter-spacing:-.02em}
 .logo svg{width:32px;height:23px;flex:none;overflow:visible}
 .logo{white-space:nowrap}
@@ -456,7 +456,7 @@ html.pfin body{opacity:0;animation:pfin .4s ease .12s both}
     
     <div class="logo" role="link" tabindex="0" aria-label="Profind.academy home"><svg viewBox="0 0 34 24" aria-hidden="true"><circle class="c1" cx="9" cy="13" r="8"/><circle class="c2" cx="21" cy="8" r="6"/><circle class="c3" cx="25" cy="16" r="7"/></svg><span>Profind<span class="tld">.academy</span></span></div>
   </div>
-  <div class="right">
+  <div class="right pend">
     <span class="who" id="who" hidden></span>
     <a class="blogtop" id="blogtop" href="/PA_test/blog/" data-blog>Blog</a>
     <button class="loginbtn" id="loginbtn" type="button">Log in</button>
@@ -466,7 +466,7 @@ html.pfin body{opacity:0;animation:pfin .4s ease .12s both}
 <div class="progress" aria-hidden="true"><b id="bar"></b></div>
 <div class="backrow"><button class="iconback" id="back" type="button" aria-label="Back" hidden>&larr;</button></div>
 <main id="stage" tabindex="-1"><noscript><nav><a href="/PA_test/professions/">Professions A to Z</a> &middot; <a href="/PA_test/blog/">Blog</a></nav><h1>Find work and study that fits you.</h1><p>Profind.academy asks a few playful questions, suggests three areas that suit you, and lets you try a day in a profession. Please turn on JavaScript to use it.</p></noscript></main>
-<footer class="legal">&copy; <span id="yr">2026</span> Profind.academy &middot; Built with AI. <span class="ver">v1.3j &middot; 18 Dec 21:32 UTC</span></footer>
+<footer class="legal">&copy; <span id="yr">2026</span> Profind.academy &middot; Built with AI. <span class="ver">v1.3k &middot; 18 Dec 21:39 UTC</span></footer>
 <div class="cookie" id="cookie" role="dialog" aria-labelledby="ck-t" hidden><p id="ck-t"><b>Cookies</b><br>We use cookies for analytics and marketing. They are optional and off until you choose. <a href="#" data-lg="cookies">Details</a></p>
 <div class="ckrow"><button class="sec" type="button" data-ck="none">Decline all</button><button class="btn" type="button" data-ck="all">Accept all</button></div>
 <button class="cklink" type="button" id="ck-more" aria-expanded="false" aria-controls="ck-panel">Choose what to allow</button>
@@ -2461,7 +2461,8 @@ function legalFromHash(){const m=/^#legal=(privacy|terms|cookies)$/.exec(locatio
 function tryFromHash(){const m=/^#try=([a-z0-9-]+)$/.exec(location.hash);if(!m)return;
   for(const ar of AREAS)for(const it of ar.items){if(it[0].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')===m[1]){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}pm.area=ar.id;startTry(it[0]);return;}}}
 function paidFromHash(){if(location.hash==='#subscribed'){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}beAfterPayment();}else if(location.hash==='#cancelled'){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}toast(_t('No payment was taken.'));}}
-(BE_ON()?beRestore():Promise.resolve()).then(()=>{blogFromHash();legalFromHash();tryFromHash();guardianFromHash();paidFromHash();});
+const _topR=document.querySelector('.top .right');function revealTop(){if(_topR)requestAnimationFrame(()=>_topR.classList.remove('pend'));}setTimeout(revealTop,3000);
+(BE_ON()?beRestore():Promise.resolve()).then(()=>{revealTop();blogFromHash();legalFromHash();tryFromHash();guardianFromHash();paidFromHash();});
 addEventListener('hashchange',()=>{blogFromHash();legalFromHash();tryFromHash();guardianFromHash();paidFromHash();});
 setInterval(()=>{if(BE_ON()&&signedIn&&step===S_PARENT_STATUS&&!document.hidden)beLoadAccount().then(()=>{if(parent.status==='verified')parentDone();}).catch(()=>{});},6000);
 if(pfRestored){go(0);toast(_t('Saved'));setTimeout(()=>document.documentElement.classList.remove('pfin'),700);}
