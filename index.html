@@ -471,7 +471,7 @@ html.pfin body{opacity:0;animation:pfin .4s ease .12s both}
 <div class="progress" aria-hidden="true"><b id="bar"></b></div>
 <div class="backrow"><button class="iconback" id="back" type="button" aria-label="Back" hidden>&larr;</button></div>
 <main id="stage" tabindex="-1"><noscript><nav><a href="/PA_test/professions/">Professions A to Z</a> &middot; <a href="/PA_test/blog/">Blog</a></nav><h1>Find work and study that fits you.</h1><p>Profind.academy asks a few playful questions, suggests three areas that suit you, and lets you try a day in a profession. Please turn on JavaScript to use it.</p></noscript></main>
-<footer class="legal">&copy; <span id="yr">2026</span> Profind.academy &middot; Built with AI. <span class="ver">v1.3s &middot; 18 Dec 23:09 UTC</span></footer>
+<footer class="legal">&copy; <span id="yr">2026</span> Profind.academy &middot; Built with AI. <span class="ver">v1.3t &middot; 18 Dec 23:11 UTC</span></footer>
 <div class="cookie" id="cookie" role="dialog" aria-labelledby="ck-t" hidden><p id="ck-t"><b>Cookies</b><br>We use cookies for analytics and marketing. They are optional and off until you choose. <a href="#" data-lg="cookies">Details</a></p>
 <div class="ckrow"><button class="sec" type="button" data-ck="none">Decline all</button><button class="btn" type="button" data-ck="all">Accept all</button></div>
 <button class="cklink" type="button" id="ck-more" aria-expanded="false" aria-controls="ck-panel">Choose what to allow</button>
@@ -753,7 +753,7 @@ function guardianFromHash(){
 }
 function guardianDecide(ok){beFn('guardian',{action:'decide',token:guard.token,approve:ok}).then(()=>{guard.approved=ok;guard.state='done';render(true);try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}).catch(()=>{guard.state='bad';render(true);});}
 let legalDoc='privacy',legalPrev=0,LEGAL=null,legalFail=false;
-function loadLegal(){if(LEGAL||legalFail)return;fetch('legal.json').then(r=>{if(!r.ok)throw 0;return r.json();}).then(j=>{LEGAL=j;if(step===S_LEGAL)render(true);}).catch(()=>{legalFail=true;if(step===S_LEGAL)render(true);});}
+function loadLegal(){if(LEGAL||legalFail)return;fetch('legal.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(j=>{LEGAL=j;if(step===S_LEGAL)render(true);}).catch(()=>{legalFail=true;if(step===S_LEGAL)render(true);});}
 function legalView(){
   loadLegal();const d=LEGAL&&LEGAL[legalDoc];
   if(!d)return '<section class="scene legaldoc legalpg"><p class="eyebrow">Legal</p><h2 class="q" tabindex="-1">'+(legalFail?'This page could not be loaded':'Loading')+'</h2>'+(legalFail?'<p class="lede">Please check your connection and try again, or write to <a href="mailto:support@profind.academy">support@profind.academy</a>.</p>':'')+'</section>';
@@ -763,7 +763,7 @@ function openLegal(k){if(step!==S_LEGAL)legalPrev=step;legalDoc=k;if(menuOpen)cl
 /* Blog (in-app copy of the articles; the public /blog/ pages are static for search engines) */
 const blogTop=document.getElementById('blogtop');const BLOG_IN_APP=!/(^|\.)profind\.academy$/.test(location.hostname);
 let BLOG=null,BLOGPOOL=null,blogFail=false,blogSlug=null,blogPrev=0;
-function loadBlog(){if(BLOG||blogFail)return;fetch('blog/pool.json').then(r=>r.ok?r.json():null).then(j=>{BLOGPOOL=j;}).catch(()=>{});fetch('blog.json').then(r=>{if(!r.ok)throw 0;return r.json();}).then(j=>{BLOG=j;if(step===S_BLOG)render(true);}).catch(()=>{blogFail=true;if(step===S_BLOG)render(true);});}
+function loadBlog(){if(BLOG||blogFail)return;fetch('blog/pool.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{BLOGPOOL=j;}).catch(()=>{});fetch('blog.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(j=>{BLOG=j;if(step===S_BLOG)render(true);}).catch(()=>{blogFail=true;if(step===S_BLOG)render(true);});}
 const bimg=(x,eager)=>'<img class="bcover" src="blog/img/'+esc(x.cover||x.slug+'.svg')+'" width="1200" height="630" alt=""'+(eager?' fetchpriority="high"':' loading="lazy" decoding="async"')+'>';
 const bchips=x=>'<span class="bchips"><span class="bchip">'+esc(x.category)+'</span>'+(x.tags||[]).map(t=>'<span class="bchip">'+esc(t)+'</span>').join('')+'</span>';
 /* The middle "Try a day as…" box picks a different profession each time the article is opened */
