@@ -15,7 +15,7 @@
 <meta name="twitter:title" content="Profind.academy: find a study or career path that fits you">
 <meta name="twitter:description" content="Answer a few playful questions to find areas of work and study that suit you, then try a day in a profession and see how well it fits.">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://profind.academy/#org","name":"Profind.academy","url":"https://profind.academy/"},{"@type":"WebSite","@id":"https://profind.academy/#site","url":"https://profind.academy/","name":"Profind.academy","inLanguage":"en","publisher":{"@id":"https://profind.academy/#org"}}]}</script>
-<link rel="preload" href="fonts/dmsans-400.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="fonts/bricolage-700.woff" as="font" type="font/woff" crossorigin><style>@font-face{font-family:'Bricolage Grotesque';font-weight:400 500;font-style:normal;font-display:swap;src:url(fonts/bricolage-400.woff) format('woff')}@font-face{font-family:'Bricolage Grotesque';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/bricolage-700.woff) format('woff')}@font-face{font-family:'DM Sans';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/dmsans-400.woff) format('woff')}@font-face{font-family:'DM Sans';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/dmsans-500.woff) format('woff')}@font-face{font-family:'DM Sans';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/dmsans-600.woff) format('woff')}</style>
+<link rel="preload" href="fonts/dmsans-400.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="fonts/bricolage-700.woff" as="font" type="font/woff" crossorigin><style>@font-face{font-family:'Bricolage Grotesque';font-weight:400 500;font-style:normal;font-display:block;src:url(fonts/bricolage-400.woff) format('woff')}@font-face{font-family:'Bricolage Grotesque';font-weight:700;font-style:normal;font-display:block;src:url(fonts/bricolage-700.woff) format('woff')}@font-face{font-family:'DM Sans';font-weight:400;font-style:normal;font-display:block;src:url(fonts/dmsans-400.woff) format('woff')}@font-face{font-family:'DM Sans';font-weight:500;font-style:normal;font-display:block;src:url(fonts/dmsans-500.woff) format('woff')}@font-face{font-family:'DM Sans';font-weight:600;font-style:normal;font-display:block;src:url(fonts/dmsans-600.woff) format('woff')}</style>
 <script>try{if(sessionStorage.getItem('pf-snap'))document.documentElement.className+=' pfin'}catch(e){}</script>
 <style>
 /* Layout: one centred stage. Colour lives in the orbs; the interface stays ink on soft grey so choices are the only loud thing. */
@@ -445,7 +445,8 @@ button.opt.pick{border-color:var(--muted)}button.opt.right{border-color:var(--c)
 .subbox{text-align:left}.shbox.subbox{width:min(100%,520px);max-width:none}.subbox .eyebrow{margin:0 0 14px}.subh{font:700 1.3rem/1.2 var(--display);margin:0 0 19px}.subbox .shp{margin-top:0}.subbox .subrow:first-of-type{margin-top:0}.subrow{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.subrow span{color:var(--muted)}.subbox .two2,.subbox>.btn{margin-top:14px}.subbox .btn{width:100%}.btn.green{background:#2E9E6B;color:#fff}.shsheet{position:fixed;inset:0;z-index:80;background:rgba(10,14,30,.6);display:grid;place-items:center;padding:16px;animation:fade .25s both}.shbox{position:relative;background:var(--surface);border-radius:22px;padding:18px;max-width:420px;width:100%;max-height:92vh;overflow:auto;text-align:center}.shbox img{width:100%;max-height:52vh;object-fit:contain;border-radius:14px;display:block}.shp{color:var(--muted);font-size:.88rem;margin:12px 0 8px}.shtext{background:var(--bg);border-radius:12px;padding:12px;font-size:.92rem;margin-bottom:12px;user-select:all;text-align:left}.shx{position:absolute;right:10px;top:8px;border:0;background:var(--bg);width:32px;height:32px;border-radius:50%;font-size:1.2rem;cursor:pointer;color:var(--fg);z-index:2}
 .xopts{display:flex;justify-content:center;margin-bottom:6px}.tgl{display:flex;align-items:center;gap:10px;font:inherit;font-size:.9rem;background:none;border:0;color:var(--fg);cursor:pointer;padding:8px}.tgl i{width:38px;height:22px;border-radius:22px;background:var(--line);position:relative;transition:background .2s}.tgl i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}.tgl[aria-pressed=true] i{background:var(--c,#2F86D4)}.tgl[aria-pressed=true] i::after{transform:translateX(16px)}
 .two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two2 .btn,.two2 .sec{width:100%}
-.pm-match{display:flex;align-items:center;gap:14px;margin:18px 0 14px;padding:12px 16px;border-radius:16px;background:color-mix(in srgb,var(--c,#2F86D4) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--c,#2F86D4) 28%,var(--line))}.pm-match b{font:700 1.7rem/1 var(--display);color:var(--c,var(--fg))}.pm-match span{font-weight:600;font-size:.95rem;display:grid}.pm-match small{font-weight:400;color:var(--muted);font-size:.8rem}
+.pm-match{display:flex;align-items:center;gap:14px;margin:18px 0 14px;padding:12px 16px;border-radius:16px;background:color-mix(in srgb,var(--c,#2F86D4) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--c,#2F86D4) 28%,var(--line))}.pm-match b{font:700 1.7rem/1 var(--display);color:var(--c,var(--fg))}.pm-match span{font-weight:600;font-size:.95rem;display:grid}.pm-match .pm-sh{margin-left:auto;flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--c,#2F86D4) 35%,var(--line));background:var(--surface);color:var(--c,var(--fg));cursor:pointer;padding:0}.pm-match .pm-sh:hover,.pm-match .pm-sh:focus-visible{background:color-mix(in srgb,var(--c,#2F86D4) 14%,var(--surface))}
+.pm-match small{font-weight:400;color:var(--muted);font-size:.8rem}
 .tback{margin:0 0 18px;padding-left:0}
 .save{font-size:.75rem;font-weight:700;background:var(--fg);color:var(--bg);border-radius:999px;padding:3px 10px;flex:none}
 
@@ -473,7 +474,7 @@ html.pfin body{opacity:0;animation:pfin .4s ease .12s both}
 <div class="progress" aria-hidden="true"><b id="bar"></b></div>
 <div class="backrow"><button class="iconback" id="back" type="button" aria-label="Back" hidden>&larr;</button></div>
 <main id="stage" tabindex="-1"><noscript><nav><a href="/PA_test/professions/">Professions A to Z</a> &middot; <a href="/PA_test/blog/">Blog</a></nav><h1>Find work and study that fits you.</h1><p>Profind.academy asks a few playful questions, suggests three areas that suit you, and lets you try a day in a profession. Please turn on JavaScript to use it.</p></noscript></main>
-<footer class="legal">&copy; <span id="yr">2026</span> Profind.academy &middot; Built with AI. <span class="ver">v1.4a &middot; 22 Dec 10:34 UTC</span></footer>
+<footer class="legal">&copy; <span id="yr">2026</span> Profind.academy &middot; Built with AI. <span class="ver">v1.4b &middot; 22 Dec 11:04 UTC</span></footer>
 <div class="cookie" id="cookie" role="dialog" aria-labelledby="ck-t" hidden><p id="ck-t"><b>Cookies</b><br>We use cookies for analytics and marketing. They are optional and off until you choose. <a href="#" data-lg="cookies">Details</a></p>
 <div class="ckrow"><button class="sec" type="button" data-ck="none">Decline all</button><button class="btn" type="button" data-ck="all">Accept all</button></div>
 <button class="cklink" type="button" id="ck-more" aria-expanded="false" aria-controls="ck-panel">Choose what to allow</button>
@@ -1540,18 +1541,20 @@ function pmRender(){
   const a=AREAS.find(x=>x.id===pm.area),col=areaCol(a),pi=PI[pm.name];
   let h='';
   if(pm.stage==='info'){
-    h='<p class="pm-area" style="--c:'+col+'"><i></i>'+esc(_t(a.name))+'</p><h3 id="pm-title" tabindex="-1">'+esc(_t(pm.name))+'</h3>'+proImg(pm.name,col)+'<p class="pm-tags" style="--c:'+col+'"><span>'+WLABEL[pi.w]+'</span><span>'+RLABEL[pi.r]+'</span><span>'+MLABEL[pi.m]+'</span>'+'</p><p class="pm-intro">'+esc(introOf(pm.name))+'</p>'+(xp.res[pm.name]?'<div class="pm-match" style="--c:'+col+'"><b>'+xp.res[pm.name].match+'%</b><span>'+_t('Your match')+'<small>'+_t('Style fit')+' '+xp.res[pm.name].fit+_t('% \u00B7 Interest ')+xp.res[pm.name].interest+'%</small></span></div>':'')+'<div class="pm-actions">'+
+    h='<p class="pm-area" style="--c:'+col+'"><i></i>'+esc(_t(a.name))+'</p><h3 id="pm-title" tabindex="-1">'+esc(_t(pm.name))+'</h3>'+proImg(pm.name,col)+'<p class="pm-tags" style="--c:'+col+'"><span>'+WLABEL[pi.w]+'</span><span>'+RLABEL[pi.r]+'</span><span>'+MLABEL[pi.m]+'</span>'+'</p><p class="pm-intro">'+esc(introOf(pm.name))+'</p>'+(xp.res[pm.name]?'<div class="pm-match" style="--c:'+col+'"><b>'+xp.res[pm.name].match+'%</b><span>'+_t('Your match')+'<small>'+_t('Style fit')+' '+xp.res[pm.name].fit+_t('% \u00B7 Interest ')+xp.res[pm.name].interest+'%</small></span><button type="button" class="pm-sh" data-pm="share" aria-label="'+_t('Share my card')+'" title="'+_t('Share my card')+'"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button></div>':'')+'<div class="pm-actions">'+
       '<button class="btn" type="button" data-pm="start">'+(xp.done[pm.name]?_t('Do it again'):_t('Start'))+'</button>'+'</div>';
   }else{
     h='<h3 id="pm-title" tabindex="-1">'+(pm.mid?_t('Keep going with ')+esc(_t(pm.name)):_t('Unlock Profind.academy'))+'</h3><p class="sub">'+(pm.mid?_t('Unlock the rest of this profession and every other one. Cancel anytime.'):_t('Every profession in every area. Cancel anytime.'))+'</p><div class="plans" role="radiogroup" aria-label="'+_t('Plan')+'"><button class="plan" type="button" role="radio" aria-checked="'+(pm.plan==='year')+'" data-pm="plan" data-v="year"><span><b>'+_t('99&euro; / year')+'</b><small>'+_t('About 8.25&euro; a month')+'</small></span><span class="save">'+_t('Save 31%')+'</span></button><button class="plan" type="button" role="radio" aria-checked="'+(pm.plan==='month')+'" data-pm="plan" data-v="month"><span><b>'+_t('12&euro; / month')+'</b><small>'+_t('Cancel anytime')+'</small></span></button></div><div class="pm-actions"><button class="btn" type="button" data-pm="pay">'+_t('Continue')+'</button><button class="linkbtn" type="button" data-pm="back">'+_t('Not now')+'</button></div>';
   }
   pmBox.innerHTML=h;
+  if(pm.stage==='info'&&xp.res[pm.name]&&pm.shareKey!==pm.name+'|0')prepShare(true);
   const f=pmBox.querySelector('[data-focus]')||pmBox.querySelector('h3');if(f)f.focus({preventScroll:true});
 }
 pmEl.addEventListener('click',e=>{
   if(e.target===pmEl||e.target.closest('#pm-close'))return pmClose();
   const b=e.target.closest('[data-pm]');if(!b)return;
   const a=b.dataset.pm;
+  if(a==='share')return shareCard(b,true);
   if(a==='unlock'){track('unlock_clicked',{profession:pm.name});pm.stage='plans';return pmRender();}
   if(a==='plan'){pm.plan=b.dataset.v;return pmRender();}
   if(a==='back'){if(pm.mid)return pmClose();pm.stage='info';return pmRender();}
@@ -2026,8 +2029,9 @@ function resultView(a,col,bar){
   '<div class="pm-actions two2"><button class="sec" type="button" data-tr="leave">'+_t('Back to map')+'</button><button class="btn green" type="button" data-tr="share" data-focus>'+_t('Share my card')+'</button></div></div></section>';
 }
 function hexMix(h,t,k){const n=x=>parseInt(x,16),a=[n(h.slice(1,3)),n(h.slice(3,5)),n(h.slice(5,7))];return _t('rgb(')+a.map(v=>Math.round(v*(1-k)+t*k)).join(',')+')';}
-async function cardCanvas(){
-  const r=xp.res[tr.name],a=AREAS.find(x=>x.id===tr.area),W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+async function cardCanvas(T){
+  T=T||{name:tr.name,area:tr.area,showName:tr.st.showName};
+  const r=xp.res[T.name],a=AREAS.find(x=>x.id===T.area),W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;
   const g=cv.getContext('2d'),cs=getComputedStyle(document.documentElement);
   const base=(cs.getPropertyValue('--b'+(a.fi+1))||'#C94B2D').trim(),hex=/^#[0-9a-f]{6}$/i.test(base)?base:'#C94B2D';
   try{await document.fonts.load(_t('700 100px "Bricolage Grotesque"'));await document.fonts.load(_t('400 40px "DM Sans"'));}catch(e){}
@@ -2041,11 +2045,11 @@ async function cardCanvas(){
   g.font='700 330px '+F;g.fillText(String(r.match),80,640);const mw=g.measureText(String(r.match)).width;
   try{g.letterSpacing='0px';}catch(e){}
   g.font='700 120px '+F;g.globalAlpha=.8;g.fillText('%',80+mw+14,640);g.globalAlpha=1;
-  const nm=(tr.st.showName&&profile.name?profile.name.trim().split(/\s+/)[0]+_t(' tried '):_t('I tried '))+_t(tr.name);
+  const nm=(T.showName&&profile.name?profile.name.trim().split(/\s+/)[0]+_t(' tried '):_t('I tried '))+_t(T.name);
   g.font='700 64px '+F;
   const words=nm.split(' ');let line='',y=770;
   words.forEach(w=>{const t=line?line+' '+w:w;if(g.measureText(t).width>W-160&&line){g.fillText(line,80,y);y+=76;line=w;}else line=t;});g.fillText(line,80,y);
-  g.font='400 40px '+F;g.globalAlpha=.88;g.fillText(_t('Style fit ')+r.fit+_t('%  ·  Interest ')+r.interest+'%',80,y+80);g.globalAlpha=1;
+  g.font='400 40px '+F;g.globalAlpha=.88;g.fillText(_t('Style fit ')+r.fit+_t('%  \u00B7  Interest ')+r.interest+'%',80,y+80);g.globalAlpha=1;
   g.textAlign='center';g.font='400 40px '+F;g.globalAlpha=.88;g.fillText(_t('What profession suits you?'),W/2,H-210);g.globalAlpha=1;
   const wm1=_t('Profind'),wm2='.academy';g.textAlign='left';g.font='700 56px '+F;const w1=g.measureText(wm1).width;g.font='500 56px '+F;const w2=g.measureText(wm2).width;
   const iw=100,gap=22,tw=iw+gap+w1+w2,lx=(W-tw)/2,ly=H-100;
@@ -2106,21 +2110,22 @@ function shareSheet(url,text){
   });
   document.body.appendChild(d);
 }
-async function prepShare(){
-  const key=tr.name+'|'+(tr.st.showName?1:0);tr.shareKey=key;tr.shareFile=null;
-  try{const cv=await cardCanvas();const blob=await new Promise(res=>cv.toBlob(res,_t('image/png')));if(tr.shareKey!==key)return;tr.shareFile=new File([blob],'profind-experience.png',{type:_t('image/png')});tr.shareUrl=cv.toDataURL(_t('image/png'));}catch(e){}
+const shCtx=m=>m?{H:pm,T:{name:pm.name,area:pm.area,showName:false}}:{H:tr,T:{name:tr.name,area:tr.area,showName:!!tr.st.showName}};
+async function prepShare(m){
+  const {H,T}=shCtx(m),key=T.name+'|'+(T.showName?1:0);H.shareKey=key;H.shareFile=null;H.shareUrl=null;
+  try{const cv=await cardCanvas(T);const blob=await new Promise(res=>cv.toBlob(res,_t('image/png')));if(H.shareKey!==key)return;H.shareFile=new File([blob],'profind-experience.png',{type:_t('image/png')});H.shareUrl=cv.toDataURL(_t('image/png'));}catch(e){}
 }
 const SHARE_URL='https://profind.academy'; /* one place to change the shared link, for example to https://profind.academy/?ref=card for tracking */
-async function shareCard(btn){
-  const r=xp.res[tr.name],text=_t('Turns out I\'m ')+r.match+'% '+_t(tr.name)+_t('. What are you?\n')+SHARE_URL;
-  track('card_share_clicked',{profession:tr.name,match:r.match,withName:!!tr.st.showName});
-  const file=tr.shareFile;
+async function shareCard(btn,m){
+  const {H,T}=shCtx(m),r=xp.res[T.name],text=_t('Turns out I\'m ')+r.match+'% '+_t(T.name)+_t('. What are you?\n')+SHARE_URL;
+  track('card_share_clicked',{profession:T.name,match:r.match,withName:!!T.showName,from:m?'map':'result'});
+  const file=H.shareFile;
   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
-    try{await navigator.share({files:[file],text:text,title:_t('Profind.academy')});track('card_shared',{profession:tr.name,method:'native'});return;}
+    try{await navigator.share({files:[file],text:text,title:_t('Profind.academy')});track('card_shared',{profession:T.name,method:'native'});return;}
     catch(e){if(e&&e.name==='AbortError')return;}
   }
-  if(!tr.shareUrl){await prepShare();}
-  if(tr.shareUrl){shareSheet(tr.shareUrl,text);track('card_shared',{profession:tr.name,method:'sheet'});}
+  if(!H.shareUrl){await prepShare(m);}
+  if(H.shareUrl){shareSheet(H.shareUrl,text);track('card_shared',{profession:T.name,method:'sheet'});}
   else toast(_t('Could not create the image. Please try again.'));
 }
 function trAct(a,b){
@@ -2482,5 +2487,5 @@ const _topR=document.querySelector('.top .right');function revealTop(){if(_topR)
 addEventListener('hashchange',()=>{blogFromHash();legalFromHash();tryFromHash();guardianFromHash();paidFromHash();});
 setInterval(()=>{if(BE_ON()&&signedIn&&step===S_PARENT_STATUS&&!document.hidden)beLoadAccount().then(()=>{if(parent.status==='verified')parentDone();}).catch(()=>{});},6000);
 if(pfRestored){go(0);toast(_t('Saved'));setTimeout(()=>document.documentElement.classList.remove('pfin'),700);}
-</script><script>(function(){var READY=["en"],l='en';try{l=localStorage.getItem('pf-lang')||'en';}catch(e){}if(READY.indexOf(l)<0)l='en';window.__PF_LANG=l;window.__PF_PACK={};function run(){var s=document.createElement('script');s.textContent=document.getElementById('app-src').textContent;document.body.appendChild(s);}if(l==='en')return run();fetch('lang/'+l+'.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(p){window.__PF_PACK=p;},function(){window.__PF_LANG='en';}).then(run);})();</script>
+</script><script>(function(){var READY=["en"],l='en';try{l=localStorage.getItem('pf-lang')||'en';}catch(e){}if(READY.indexOf(l)<0)l='en';window.__PF_LANG=l;window.__PF_PACK={};function run(){var s=document.createElement('script');s.textContent=document.getElementById('app-src').textContent;document.body.appendChild(s);}function wait(f){var d=0,g=function(){if(!d){d=1;f();}};setTimeout(g,1500);try{document.fonts.load('700 1em "Bricolage Grotesque"').then(g,g);}catch(e){g();}}if(l==='en')return wait(run);fetch('lang/'+l+'.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(p){window.__PF_PACK=p;},function(){window.__PF_LANG='en';}).then(function(){wait(run);});})();</script>
 
