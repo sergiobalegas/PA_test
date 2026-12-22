@@ -445,9 +445,11 @@ button.opt.pick{border-color:var(--muted)}button.opt.right{border-color:var(--c)
 .xtop{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.9;position:relative}
 .xm{font:700 3.2rem/1 'Bricolage Grotesque',sans-serif;position:relative}.xm small{font-size:1.4rem;opacity:.8}.xt{font-size:1.05rem;font-weight:600;position:relative}.xs{font-size:.82rem;opacity:.85;position:relative}.xb{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.xq{font-size:.84rem;opacity:.85}.xcard .logo{font-size:1.05rem;color:#fff;gap:7px}.xcard .logo svg{width:28px;height:20px}.xcard .logo .tld{color:rgba(255,255,255,.78)}.xcard .logo circle{stroke:rgba(0,0,0,.18)}
 .subbox{text-align:left}.shbox.subbox{width:min(100%,520px);max-width:none}.subbox .eyebrow{margin:0 0 14px}.subh{font:700 1.3rem/1.2 var(--display);margin:0 0 19px}.subbox .shp{margin-top:0}.subbox .subrow:first-of-type{margin-top:0}.subrow{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.subrow span{color:var(--muted)}.subbox .two2,.subbox>.btn{margin-top:14px}.subbox .btn{width:100%}.btn.green{background:#2E9E6B;color:#fff}.shsheet{position:fixed;inset:0;z-index:80;background:rgba(10,14,30,.6);display:grid;place-items:center;padding:16px;animation:fade .25s both}.shbox{position:relative;background:var(--surface);border-radius:22px;padding:18px;max-width:420px;width:100%;max-height:92vh;overflow:auto;text-align:center}.shbox img{width:100%;max-height:52vh;object-fit:contain;border-radius:14px;display:block}.shp{color:var(--muted);font-size:.88rem;margin:12px 0 8px}.shtext{background:var(--bg);border-radius:12px;padding:12px;font-size:.92rem;margin-bottom:12px;user-select:all;text-align:left}.shx{position:absolute;right:10px;top:8px;border:0;background:var(--bg);width:32px;height:32px;border-radius:50%;font-size:1.2rem;cursor:pointer;color:var(--fg);z-index:2}
-.xopts{display:flex;justify-content:center;margin-bottom:6px}.tgl{display:flex;align-items:center;gap:10px;font:inherit;font-size:.9rem;background:none;border:0;color:var(--fg);cursor:pointer;padding:8px}.tgl i{width:38px;height:22px;border-radius:22px;background:var(--line);position:relative;transition:background .2s}.tgl i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}.tgl[aria-pressed=true] i{background:var(--c,#2F86D4)}.tgl[aria-pressed=true] i::after{transform:translateX(16px)}
+.xopts{display:flex;justify-content:center;margin-bottom:6px}.tgl{display:flex;align-items:center;gap:10px;font:inherit;font-size:.9rem;background:none;border:0;color:var(--fg);cursor:pointer;padding:8px}.tgl i{width:38px;height:22px;border-radius:22px;background:var(--line);position:relative;transition:background .25s ease}.tgl i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.3,.7,.3,1)}.tgl[aria-pressed=true] i{background:var(--c,#2F86D4)}.tgl[aria-pressed=true] i::after{transform:translateX(16px)}
 .two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two2 .btn,.two2 .sec{width:100%}
-.pm-match{display:flex;align-items:center;gap:14px;margin:18px 0 14px;padding:12px 16px;border-radius:16px;background:color-mix(in srgb,var(--c,#2F86D4) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--c,#2F86D4) 28%,var(--line))}.pm-match b{font:700 1.7rem/1 var(--display);color:var(--c,var(--fg))}.pm-match span{font-weight:600;font-size:.95rem;display:grid}.pm-match .pm-sh{margin-left:auto;flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--c,#2F86D4) 35%,var(--line));background:var(--surface);color:var(--c,var(--fg));cursor:pointer;padding:0}.pm-match .pm-sh:hover,.pm-match .pm-sh:focus-visible{background:color-mix(in srgb,var(--c,#2F86D4) 14%,var(--surface))}
+.pm-match{display:flex;align-items:center;gap:14px;margin:18px 0 14px;padding:12px 16px;border-radius:16px;background:color-mix(in srgb,var(--c,#2F86D4) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--c,#2F86D4) 28%,var(--line))}.pm-match b{font:700 1.7rem/1 var(--display);color:var(--c,var(--fg))}.pm-match span{font-weight:600;font-size:.95rem;display:grid}.pm-match .pm-sh{margin-left:auto;flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--c,#2F86D4) 35%,var(--line));background:var(--surface);color:var(--c,var(--fg));cursor:pointer;padding:0}.pm-match .pm-sh{transition:background .2s}.pm-match .pm-sh:hover,.pm-match .pm-sh:focus-visible{background:color-mix(in srgb,var(--c,#2F86D4) 28%,var(--surface))}.pm-match .pm-sh:active{background:color-mix(in srgb,var(--c,#2F86D4) 38%,var(--surface))}
+.pmcard{display:flex;flex-direction:column;justify-content:space-between}
+#pm-box.pmout-l{animation:pmol .17s ease-in both}#pm-box.pmout-r{animation:pmor .17s ease-in both}#pm-box.pmin-r{animation:pmir .35s cubic-bezier(.2,.8,.2,1) both}#pm-box.pmin-l{animation:pmil .35s cubic-bezier(.2,.8,.2,1) both}@keyframes pmol{to{opacity:0;transform:translateX(-36px)}}@keyframes pmor{to{opacity:0;transform:translateX(36px)}}@keyframes pmir{from{opacity:0;transform:translateX(36px)}}@keyframes pmil{from{opacity:0;transform:translateX(-36px)}}
 .pm-match small{font-weight:400;color:var(--muted);font-size:.8rem}
 .tback{margin:0 0 18px;padding-left:0}
 .save{font-size:.75rem;font-weight:700;background:var(--fg);color:var(--bg);border-radius:999px;padding:3px 10px;flex:none}
@@ -476,7 +478,7 @@ html.pfin body{opacity:0;animation:pfin .4s ease .12s both}
 <div class="progress" aria-hidden="true"><b id="bar"></b></div>
 <div class="backrow"><button class="iconback" id="back" type="button" aria-label="Back" hidden>&larr;</button></div>
 <main id="stage" tabindex="-1"><noscript><nav><a href="/PA_test/professions/">Professions A to Z</a> &middot; <a href="/PA_test/blog/">Blog</a></nav><h1>Find work and study that fits you.</h1><p>Profind.academy asks a few playful questions, suggests three areas that suit you, and lets you try a day in a profession. Please turn on JavaScript to use it.</p></noscript></main>
-<footer class="legal">&copy; <span id="yr">2026</span> Profind.academy &middot; Built with AI. <span class="ver">v1.4c &middot; 22 Dec 11:31 UTC</span></footer>
+<footer class="legal">&copy; <span id="yr">2026</span> Profind.academy &middot; Built with AI. <span class="ver">v1.4d &middot; 22 Dec 11:46 UTC</span></footer>
 <div class="cookie" id="cookie" role="dialog" aria-labelledby="ck-t" hidden><p id="ck-t"><b>Cookies</b><br>We use cookies for analytics and marketing. They are optional and off until you choose. <a href="#" data-lg="cookies">Details</a></p>
 <div class="ckrow"><button class="sec" type="button" data-ck="none">Decline all</button><button class="btn" type="button" data-ck="all">Accept all</button></div>
 <button class="cklink" type="button" id="ck-more" aria-expanded="false" aria-controls="ck-panel">Choose what to allow</button>
@@ -1547,7 +1549,7 @@ function pmRender(){
       '<button class="btn" type="button" data-pm="start">'+(xp.done[pm.name]?_t('Do it again'):_t('Start'))+'</button>'+'</div>';
   }else if(pm.stage==='card'){
     const r=xp.res[pm.name],nm=pm.showName&&profile.name?esc(profile.name.trim().split(/\s+/)[0])+_t(' tried '):_t('I tried ');
-    h='<p class="pm-area" style="--c:'+col+'"><i></i>'+esc(_t(a.name))+'</p><h3 id="pm-title" tabindex="-1">'+_t('Your experience card')+'</h3>'+xcardHtml(r,col,nm+esc(_t(pm.name)))+'<div class="xopts"><button type="button" class="tgl" data-pm="name" aria-pressed="'+!!pm.showName+'"><i></i>'+_t('Show my first name')+'</button></div><p class="shp shnote">'+_t('Some apps drop the text when you share an image. We copy it for you, so you can paste it as the caption.')+'</p><div class="pm-actions two2"><button class="sec" type="button" data-pm="back">'+_t('Back')+'</button><button class="btn green" type="button" data-pm="share" data-focus>'+_t('Share')+'</button></div>';
+    h='<div class="pmcard" style="min-height:'+(pm.h||0)+'px"><div><p class="pm-area" style="--c:'+col+'"><i></i>'+esc(_t(a.name))+'</p><h3 id="pm-title" tabindex="-1">'+_t('Your experience card')+'</h3>'+xcardHtml(r,col,nm+esc(_t(pm.name)))+'<div class="xopts"><button type="button" class="tgl" data-pm="name" aria-pressed="'+!!pm.showName+'"><i></i>'+_t('Share my name')+'</button></div></div><div class="pm-actions two2"><button class="sec" type="button" data-pm="back">'+_t('Back')+'</button><button class="btn green" type="button" data-pm="share" data-focus>'+_t('Share')+'</button></div></div>';
   }else{
     h='<h3 id="pm-title" tabindex="-1">'+(pm.mid?_t('Keep going with ')+esc(_t(pm.name)):_t('Unlock Profind.academy'))+'</h3><p class="sub">'+(pm.mid?_t('Unlock the rest of this profession and every other one. Cancel anytime.'):_t('Every profession in every area. Cancel anytime.'))+'</p><div class="plans" role="radiogroup" aria-label="'+_t('Plan')+'"><button class="plan" type="button" role="radio" aria-checked="'+(pm.plan==='year')+'" data-pm="plan" data-v="year"><span><b>'+_t('99&euro; / year')+'</b><small>'+_t('About 8.25&euro; a month')+'</small></span><span class="save">'+_t('Save 31%')+'</span></button><button class="plan" type="button" role="radio" aria-checked="'+(pm.plan==='month')+'" data-pm="plan" data-v="month"><span><b>'+_t('12&euro; / month')+'</b><small>'+_t('Cancel anytime')+'</small></span></button></div><div class="pm-actions"><button class="btn" type="button" data-pm="pay">'+_t('Continue')+'</button><button class="linkbtn" type="button" data-pm="back">'+_t('Not now')+'</button></div>';
   }
@@ -1555,16 +1557,24 @@ function pmRender(){
   if(pm.stage==='card'&&pm.shareKey!==pm.name+'|'+(pm.showName?1:0))prepShare(true);
   const f=pmBox.querySelector('[data-focus]')||pmBox.querySelector('h3');if(f)f.focus({preventScroll:true});
 }
+let pmT=0;
+function pmGo(stage,dir){
+  clearTimeout(pmT);
+  const done=()=>{pm.stage=stage;pmRender();};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){done();return;}
+  pmBox.classList.remove('pmin-l','pmin-r','pmout-l','pmout-r');pmBox.classList.add(dir>0?'pmout-l':'pmout-r');
+  pmT=setTimeout(()=>{done();pmBox.classList.remove('pmout-l','pmout-r');void pmBox.offsetWidth;pmBox.classList.add(dir>0?'pmin-r':'pmin-l');},170);
+}
 pmEl.addEventListener('click',e=>{
   if(e.target===pmEl||e.target.closest('#pm-close'))return pmClose();
   const b=e.target.closest('[data-pm]');if(!b)return;
   const a=b.dataset.pm;
   if(a==='share')return shareCard(b,true);
-  if(a==='card'){track('card_opened',{profession:pm.name});pm.stage='card';return pmRender();}
-  if(a==='name'){pm.showName=!pm.showName;pmRender();const t=pmBox.querySelector('.tgl');if(t)t.focus({preventScroll:true});return;}
+  if(a==='card'){track('card_opened',{profession:pm.name});pm.h=pmBox.offsetHeight;return pmGo('card',1);}
+  if(a==='name'){pm.showName=!pm.showName;b.setAttribute('aria-pressed',String(!!pm.showName));const xt=document.getElementById('xt');if(xt)xt.textContent=(pm.showName&&profile.name?profile.name.trim().split(/\s+/)[0]+_t(' tried '):_t('I tried '))+_t(pm.name);prepShare(true);return;}
   if(a==='unlock'){track('unlock_clicked',{profession:pm.name});pm.stage='plans';return pmRender();}
   if(a==='plan'){pm.plan=b.dataset.v;return pmRender();}
-  if(a==='back'){if(pm.mid)return pmClose();pm.stage='info';return pmRender();}
+  if(a==='back'){if(pm.mid)return pmClose();if(pm.stage==='card')return pmGo('info',-1);pm.stage='info';return pmRender();}
   if(a==='pay'&&BE_ON()){track('checkout_started',{plan:pm.plan,where:pm.mid?'lock':'unlock'});if(!signedIn){pmClose(true);return openModal();}return beCheckout(pm.plan==='year'?'year':'month');}
   if(a==='pay'){track('subscribe_simulated',{plan:pm.plan,where:pm.mid?'lock':'unlock'});xp.sub=true;xpLocks();if(pm.mid){pmClose(true);toast(_t('You are subscribed. Enjoy every profession.'));return trGoto(Math.min(tr.steps.length-1,tr.i+1));}pm.stage='info';pmRender();return toast(_t('You are subscribed. Enjoy every profession.'));}
   if(a==='start'){
@@ -2034,8 +2044,8 @@ function resultView(a,col,bar){
   '<p class="how"><b>'+_t('Style fit')+'</b> '+_t('reflects how you approached the activities.')+' <b>'+_t('Interest')+'</b> '+_t('reflects how you felt in the final questions. Both describe tendencies, not ability, and neither is advice.')+'</p>'+
   '<h4>'+_t('What it takes')+'</h4><p class="how">'+esc(c.reality)+'</p></div>'+
   xcardHtml(r,col,cardText())+
-  '<div class="xopts"><button type="button" class="tgl" data-tr="name" aria-pressed="'+!!s.showName+'"><i></i>'+_t('Show my first name')+'</button></div>'+
-  '<div class="pm-actions two2"><button class="sec" type="button" data-tr="leave">'+_t('Back to map')+'</button><button class="btn green" type="button" data-tr="share" data-focus>'+_t('Share my card')+'</button></div></div></section>';
+  '<div class="xopts"><button type="button" class="tgl" data-tr="name" aria-pressed="'+!!s.showName+'"><i></i>'+_t('Share my name')+'</button></div>'+
+  '<div class="pm-actions two2"><button class="sec" type="button" data-tr="leave">'+_t('Back to map')+'</button><button class="btn green" type="button" data-tr="share" data-focus>'+_t('Share')+'</button></div></div></section>';
 }
 function hexMix(h,t,k){const n=x=>parseInt(x,16),a=[n(h.slice(1,3)),n(h.slice(3,5)),n(h.slice(5,7))];return _t('rgb(')+a.map(v=>Math.round(v*(1-k)+t*k)).join(',')+')';}
 async function cardCanvas(T){
@@ -2103,19 +2113,14 @@ function subSheet(){
   });
   document.body.appendChild(d);sync();
 }
-function shareSheet(url,text){
+function shareSheet(url){
   const old=document.getElementById('shsheet');if(old)old.remove();
   const d=document.createElement('div');d.id='shsheet';d.className='shsheet';d.setAttribute('role','dialog');d.setAttribute('aria-label',_t('Share your card'));
-  d.innerHTML='<div class="shbox"><button type="button" class="shx" data-sh="close" aria-label="'+_t('Close')+'">&times;</button><img src="'+url+'" alt="'+_t('Your Experience card')+'"><p class="shp">'+_t('Your card is ready. Copy the image and the text, then paste them wherever you want to share.')+'</p><div class="shtext" id="shtext">'+esc(text)+'</div><div class="two2"><button type="button" class="sec" data-sh="img">'+_t('Copy image')+'</button><button type="button" class="btn" data-sh="copy">'+_t('Copy text')+'</button></div></div>';
+  d.innerHTML='<div class="shbox"><button type="button" class="shx" data-sh="close" aria-label="'+_t('Close')+'">&times;</button><img src="'+url+'" alt="'+_t('Your Experience card')+'"><p class="shp">'+_t('Your card is ready. Copy the image, then paste it wherever you want to share.')+'</p><div class="two2"><button type="button" class="btn" data-sh="img">'+_t('Copy image')+'</button></div></div>';
   d.addEventListener('click',e=>{
     if(e.target===d||e.target.closest('[data-sh=close]'))return d.remove();
     if(e.target.closest('[data-sh=img]')){const b=e.target.closest('button');
       fetch(url).then(r=>r.blob()).then(bl=>navigator.clipboard.write([new ClipboardItem({'image/png':bl})])).then(()=>{b.textContent=_t('Image copied');},()=>{b.textContent=_t('Press and hold the image');});return;}
-    if(e.target.closest('[data-sh=copy]')){const b=e.target.closest('button');
-      const ok=()=>{b.textContent=_t('Copied');};
-      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(ok,()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('shtext'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);});
-      else{const r=document.createRange();r.selectNodeContents(document.getElementById('shtext'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);}
-    }
   });
   document.body.appendChild(d);
 }
@@ -2126,16 +2131,15 @@ async function prepShare(m){
 }
 const SHARE_URL='https://profind.academy'; /* one place to change the shared link, for example to https://profind.academy/?ref=card for tracking */
 async function shareCard(btn,m){
-  const {H,T}=shCtx(m),r=xp.res[T.name],text=_t('Turns out I\'m ')+r.match+'% '+_t(T.name)+_t('. What are you?\n')+SHARE_URL;
+  const {H,T}=shCtx(m),r=xp.res[T.name];
   track('card_share_clicked',{profession:T.name,match:r.match,withName:!!T.showName,from:m?'map':'result'});
   const file=H.shareFile;
-  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).catch(()=>{});}catch(e){}
   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
-    try{await navigator.share({files:[file],text:text,title:_t('Profind.academy')});track('card_shared',{profession:T.name,method:'native'});return;}
+    try{await navigator.share({files:[file],title:_t('Profind.academy')});track('card_shared',{profession:T.name,method:'native'});return;}
     catch(e){if(e&&e.name==='AbortError')return;}
   }
   if(!H.shareUrl){await prepShare(m);}
-  if(H.shareUrl){shareSheet(H.shareUrl,text);track('card_shared',{profession:T.name,method:'sheet'});}
+  if(H.shareUrl){shareSheet(H.shareUrl);track('card_shared',{profession:T.name,method:'sheet'});}
   else toast(_t('Could not create the image. Please try again.'));
 }
 function trAct(a,b){
