@@ -353,6 +353,8 @@ span.balloon{cursor:default;pointer-events:none}
 .schips{display:flex;gap:2px;padding:3px;border-radius:99px;background:var(--surface);border:1px solid var(--line)}.schips button{border:0;background:none;font:inherit;font-size:.85rem;padding:6px 11px;border-radius:99px;color:var(--muted);cursor:pointer}.schips button[aria-checked=true]{background:var(--fg);color:var(--bg)}
 .sdd{width:150px}.sdd .dd-btn{padding:9px 14px;font-size:.9rem;border-radius:12px}
 .pm-img{position:relative;margin:14px 0 0;height:132px;border-radius:18px;overflow:hidden;background:color-mix(in srgb,var(--c) 18%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 22%,transparent)}
+.tpic.cover img,.pm-img.cover img,.bcover{opacity:0;transition:opacity .5s ease}.tpic.cover img.ld,.pm-img.cover img.ld,.bcover.ld{opacity:1}@media (prefers-reduced-motion:reduce){.tpic.cover img,.pm-img.cover img,.bcover{transition:none}}
+.shnote{font-size:.8rem;margin:10px 0 0;text-align:center}
 .pm-img.cover{height:auto;aspect-ratio:16/9;background:#F4F5F8}.pm-img.cover img{display:block;width:100%;height:100%;object-fit:cover}
 .pm-img svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pm-img .mono{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font:700 1.45rem/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.02em;color:#fff;background:color-mix(in srgb,var(--c) 70%,#000);box-shadow:0 8px 24px color-mix(in srgb,var(--c) 45%,transparent),0 0 0 6px rgba(255,255,255,.28)}
@@ -474,7 +476,7 @@ html.pfin body{opacity:0;animation:pfin .4s ease .12s both}
 <div class="progress" aria-hidden="true"><b id="bar"></b></div>
 <div class="backrow"><button class="iconback" id="back" type="button" aria-label="Back" hidden>&larr;</button></div>
 <main id="stage" tabindex="-1"><noscript><nav><a href="/PA_test/professions/">Professions A to Z</a> &middot; <a href="/PA_test/blog/">Blog</a></nav><h1>Find work and study that fits you.</h1><p>Profind.academy asks a few playful questions, suggests three areas that suit you, and lets you try a day in a profession. Please turn on JavaScript to use it.</p></noscript></main>
-<footer class="legal">&copy; <span id="yr">2026</span> Profind.academy &middot; Built with AI. <span class="ver">v1.4b &middot; 22 Dec 11:04 UTC</span></footer>
+<footer class="legal">&copy; <span id="yr">2026</span> Profind.academy &middot; Built with AI. <span class="ver">v1.4c &middot; 22 Dec 11:31 UTC</span></footer>
 <div class="cookie" id="cookie" role="dialog" aria-labelledby="ck-t" hidden><p id="ck-t"><b>Cookies</b><br>We use cookies for analytics and marketing. They are optional and off until you choose. <a href="#" data-lg="cookies">Details</a></p>
 <div class="ckrow"><button class="sec" type="button" data-ck="none">Decline all</button><button class="btn" type="button" data-ck="all">Accept all</button></div>
 <button class="cklink" type="button" id="ck-more" aria-expanded="false" aria-controls="ck-panel">Choose what to allow</button>
@@ -1541,13 +1543,16 @@ function pmRender(){
   const a=AREAS.find(x=>x.id===pm.area),col=areaCol(a),pi=PI[pm.name];
   let h='';
   if(pm.stage==='info'){
-    h='<p class="pm-area" style="--c:'+col+'"><i></i>'+esc(_t(a.name))+'</p><h3 id="pm-title" tabindex="-1">'+esc(_t(pm.name))+'</h3>'+proImg(pm.name,col)+'<p class="pm-tags" style="--c:'+col+'"><span>'+WLABEL[pi.w]+'</span><span>'+RLABEL[pi.r]+'</span><span>'+MLABEL[pi.m]+'</span>'+'</p><p class="pm-intro">'+esc(introOf(pm.name))+'</p>'+(xp.res[pm.name]?'<div class="pm-match" style="--c:'+col+'"><b>'+xp.res[pm.name].match+'%</b><span>'+_t('Your match')+'<small>'+_t('Style fit')+' '+xp.res[pm.name].fit+_t('% \u00B7 Interest ')+xp.res[pm.name].interest+'%</small></span><button type="button" class="pm-sh" data-pm="share" aria-label="'+_t('Share my card')+'" title="'+_t('Share my card')+'"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button></div>':'')+'<div class="pm-actions">'+
+    h='<p class="pm-area" style="--c:'+col+'"><i></i>'+esc(_t(a.name))+'</p><h3 id="pm-title" tabindex="-1">'+esc(_t(pm.name))+'</h3>'+proImg(pm.name,col)+'<p class="pm-tags" style="--c:'+col+'"><span>'+WLABEL[pi.w]+'</span><span>'+RLABEL[pi.r]+'</span><span>'+MLABEL[pi.m]+'</span>'+'</p><p class="pm-intro">'+esc(introOf(pm.name))+'</p>'+(xp.res[pm.name]?'<div class="pm-match" style="--c:'+col+'"><b>'+xp.res[pm.name].match+'%</b><span>'+_t('Your match')+'<small>'+_t('Style fit')+' '+xp.res[pm.name].fit+_t('% \u00B7 Interest ')+xp.res[pm.name].interest+'%</small></span><button type="button" class="pm-sh" data-pm="card" aria-label="'+_t('Your experience card')+'" title="'+_t('Your experience card')+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.6 1.7-2.3 3-2.3s2.4.7 3 2.3"/><path d="M14.5 10h4M14.5 13.5h3"/></svg></button></div>':'')+'<div class="pm-actions">'+
       '<button class="btn" type="button" data-pm="start">'+(xp.done[pm.name]?_t('Do it again'):_t('Start'))+'</button>'+'</div>';
+  }else if(pm.stage==='card'){
+    const r=xp.res[pm.name],nm=pm.showName&&profile.name?esc(profile.name.trim().split(/\s+/)[0])+_t(' tried '):_t('I tried ');
+    h='<p class="pm-area" style="--c:'+col+'"><i></i>'+esc(_t(a.name))+'</p><h3 id="pm-title" tabindex="-1">'+_t('Your experience card')+'</h3>'+xcardHtml(r,col,nm+esc(_t(pm.name)))+'<div class="xopts"><button type="button" class="tgl" data-pm="name" aria-pressed="'+!!pm.showName+'"><i></i>'+_t('Show my first name')+'</button></div><p class="shp shnote">'+_t('Some apps drop the text when you share an image. We copy it for you, so you can paste it as the caption.')+'</p><div class="pm-actions two2"><button class="sec" type="button" data-pm="back">'+_t('Back')+'</button><button class="btn green" type="button" data-pm="share" data-focus>'+_t('Share')+'</button></div>';
   }else{
     h='<h3 id="pm-title" tabindex="-1">'+(pm.mid?_t('Keep going with ')+esc(_t(pm.name)):_t('Unlock Profind.academy'))+'</h3><p class="sub">'+(pm.mid?_t('Unlock the rest of this profession and every other one. Cancel anytime.'):_t('Every profession in every area. Cancel anytime.'))+'</p><div class="plans" role="radiogroup" aria-label="'+_t('Plan')+'"><button class="plan" type="button" role="radio" aria-checked="'+(pm.plan==='year')+'" data-pm="plan" data-v="year"><span><b>'+_t('99&euro; / year')+'</b><small>'+_t('About 8.25&euro; a month')+'</small></span><span class="save">'+_t('Save 31%')+'</span></button><button class="plan" type="button" role="radio" aria-checked="'+(pm.plan==='month')+'" data-pm="plan" data-v="month"><span><b>'+_t('12&euro; / month')+'</b><small>'+_t('Cancel anytime')+'</small></span></button></div><div class="pm-actions"><button class="btn" type="button" data-pm="pay">'+_t('Continue')+'</button><button class="linkbtn" type="button" data-pm="back">'+_t('Not now')+'</button></div>';
   }
   pmBox.innerHTML=h;
-  if(pm.stage==='info'&&xp.res[pm.name]&&pm.shareKey!==pm.name+'|0')prepShare(true);
+  if(pm.stage==='card'&&pm.shareKey!==pm.name+'|'+(pm.showName?1:0))prepShare(true);
   const f=pmBox.querySelector('[data-focus]')||pmBox.querySelector('h3');if(f)f.focus({preventScroll:true});
 }
 pmEl.addEventListener('click',e=>{
@@ -1555,6 +1560,8 @@ pmEl.addEventListener('click',e=>{
   const b=e.target.closest('[data-pm]');if(!b)return;
   const a=b.dataset.pm;
   if(a==='share')return shareCard(b,true);
+  if(a==='card'){track('card_opened',{profession:pm.name});pm.stage='card';return pmRender();}
+  if(a==='name'){pm.showName=!pm.showName;pmRender();const t=pmBox.querySelector('.tgl');if(t)t.focus({preventScroll:true});return;}
   if(a==='unlock'){track('unlock_clicked',{profession:pm.name});pm.stage='plans';return pmRender();}
   if(a==='plan'){pm.plan=b.dataset.v;return pmRender();}
   if(a==='back'){if(pm.mid)return pmClose();pm.stage='info';return pmRender();}
@@ -1852,6 +1859,7 @@ function trReady(){
   if(key==='refl')return s.refl[REFL[+k[4]].k]!==undefined;
   return true;
 }
+document.addEventListener('load',e=>{if(e.target&&e.target.tagName==='IMG')e.target.classList.add('ld');},true);document.addEventListener('error',e=>{if(e.target&&e.target.tagName==='IMG')e.target.classList.add('ld');},true);setInterval(()=>{document.querySelectorAll('img:not(.ld)').forEach(i=>{if(i.complete)i.classList.add('ld');});},1200);
 const COVERS=new Set();/*COVERS:START*/["accountant", "architect", "baker", "barista", "car-mechanic", "carpenter", "chef", "civil-engineer", "cook", "dentist", "doctor", "electrician", "firefighter", "fitness-instructor", "florist", "graphic-designer", "hairdresser", "journalist", "lawyer", "mediator", "midwife", "nurse", "nutritionist", "occupational-therapist", "paramedic", "personal-trainer", "pharmacist", "photographer", "physiotherapist", "pilot", "plumber", "police-officer", "primary-school-teacher", "psychologist", "secondary-school-teacher", "social-worker", "software-developer", "solar-panel-installer", "special-education-teacher", "sports-coach", "teaching-assistant", "train-driver", "veterinarian", "welder", "zookeeper"].forEach(k=>COVERS.add(k));/*COVERS:END*/
 function coverPic(name){const k=slugOf(name);return COVERS.has(k)?'<figure class="tpic cover"><img src="img/prof/'+k+'.webp" width="960" height="549" alt="" decoding="async"></figure>':'';}
 function pic(seed,col,cap,tall){
@@ -2016,6 +2024,7 @@ function trScores(){
   return {fit:fit,interest:interest,match:Math.round((fit+interest)/2)};
 }
 function cardText(){return (tr.st.showName&&profile.name?esc(profile.name.trim().split(/\s+/)[0])+_t(' tried '):_t('I tried '))+esc(_t(tr.name));}
+function xcardHtml(r,col,txt){return '<div class="xcard" style="--c:'+col+'"><div class="xtop">'+_t('Experience card')+'</div><div class="xg"><div class="xm">'+r.match+'<small>%</small></div><div class="xt" id="xt">'+txt+'</div><div class="xs">'+_t('Style fit')+' '+r.fit+_t('% &middot; Interest ')+r.interest+'%</div></div><div class="xb"><div class="logo" aria-label="'+_t('Profind.academy')+'"><svg viewBox="0 0 34 24" aria-hidden="true"><circle class="c1" cx="9" cy="13" r="8"/><circle class="c2" cx="21" cy="8" r="6"/><circle class="c3" cx="25" cy="16" r="7"/></svg><span>'+_t('Profind')+'<span class="tld">'+_t('.academy')+'</span></span></div></div></div>';}
 function resultView(a,col,bar){
   const r=xp.res[tr.name],s=tr.st,c=tr.c;
   const C=2*Math.PI*54,off=(C*(1-r.match/100)).toFixed(1);
@@ -2024,7 +2033,7 @@ function resultView(a,col,bar){
   '<div class="parts"><div><span>'+_t('Style fit')+'</span><i><u style="width:'+r.fit+'%"></u></i><b>'+r.fit+'%</b></div><div><span>'+_t('Interest')+'</span><i><u style="width:'+r.interest+'%"></u></i><b>'+r.interest+'%</b></div></div>'+
   '<p class="how"><b>'+_t('Style fit')+'</b> '+_t('reflects how you approached the activities.')+' <b>'+_t('Interest')+'</b> '+_t('reflects how you felt in the final questions. Both describe tendencies, not ability, and neither is advice.')+'</p>'+
   '<h4>'+_t('What it takes')+'</h4><p class="how">'+esc(c.reality)+'</p></div>'+
-  '<div class="xcard" style="--c:'+col+'"><div class="xtop">'+_t('Experience card')+'</div><div class="xg"><div class="xm">'+r.match+'<small>%</small></div><div class="xt" id="xt">'+cardText()+'</div><div class="xs">'+_t('Style fit')+' '+r.fit+_t('% &middot; Interest ')+r.interest+'%</div></div><div class="xb"><div class="logo" aria-label="'+_t('Profind.academy')+'"><svg viewBox="0 0 34 24" aria-hidden="true"><circle class="c1" cx="9" cy="13" r="8"/><circle class="c2" cx="21" cy="8" r="6"/><circle class="c3" cx="25" cy="16" r="7"/></svg><span>'+_t('Profind')+'<span class="tld">'+_t('.academy')+'</span></span></div></div></div>'+
+  xcardHtml(r,col,cardText())+
   '<div class="xopts"><button type="button" class="tgl" data-tr="name" aria-pressed="'+!!s.showName+'"><i></i>'+_t('Show my first name')+'</button></div>'+
   '<div class="pm-actions two2"><button class="sec" type="button" data-tr="leave">'+_t('Back to map')+'</button><button class="btn green" type="button" data-tr="share" data-focus>'+_t('Share my card')+'</button></div></div></section>';
 }
@@ -2110,7 +2119,7 @@ function shareSheet(url,text){
   });
   document.body.appendChild(d);
 }
-const shCtx=m=>m?{H:pm,T:{name:pm.name,area:pm.area,showName:false}}:{H:tr,T:{name:tr.name,area:tr.area,showName:!!tr.st.showName}};
+const shCtx=m=>m?{H:pm,T:{name:pm.name,area:pm.area,showName:!!pm.showName}}:{H:tr,T:{name:tr.name,area:tr.area,showName:!!tr.st.showName}};
 async function prepShare(m){
   const {H,T}=shCtx(m),key=T.name+'|'+(T.showName?1:0);H.shareKey=key;H.shareFile=null;H.shareUrl=null;
   try{const cv=await cardCanvas(T);const blob=await new Promise(res=>cv.toBlob(res,_t('image/png')));if(H.shareKey!==key)return;H.shareFile=new File([blob],'profind-experience.png',{type:_t('image/png')});H.shareUrl=cv.toDataURL(_t('image/png'));}catch(e){}
@@ -2120,6 +2129,7 @@ async function shareCard(btn,m){
   const {H,T}=shCtx(m),r=xp.res[T.name],text=_t('Turns out I\'m ')+r.match+'% '+_t(T.name)+_t('. What are you?\n')+SHARE_URL;
   track('card_share_clicked',{profession:T.name,match:r.match,withName:!!T.showName,from:m?'map':'result'});
   const file=H.shareFile;
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).catch(()=>{});}catch(e){}
   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
     try{await navigator.share({files:[file],text:text,title:_t('Profind.academy')});track('card_shared',{profession:T.name,method:'native'});return;}
     catch(e){if(e&&e.name==='AbortError')return;}
