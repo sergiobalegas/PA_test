@@ -353,6 +353,7 @@ span.balloon{cursor:default;pointer-events:none}
 .schips{display:flex;gap:2px;padding:3px;border-radius:99px;background:var(--surface);border:1px solid var(--line)}.schips button{border:0;background:none;font:inherit;font-size:.85rem;padding:6px 11px;border-radius:99px;color:var(--muted);cursor:pointer}.schips button[aria-checked=true]{background:var(--fg);color:var(--bg)}
 .sdd{width:150px}.sdd .dd-btn{padding:9px 14px;font-size:.9rem;border-radius:12px}
 .pm-img{position:relative;margin:14px 0 0;height:132px;border-radius:18px;overflow:hidden;background:color-mix(in srgb,var(--c) 18%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 22%,transparent)}
+.pm-img.cover{height:auto;aspect-ratio:16/9;background:#F4F5F8}.pm-img.cover img{display:block;width:100%;height:100%;object-fit:cover}
 .pm-img svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pm-img .mono{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font:700 1.45rem/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.02em;color:#fff;background:color-mix(in srgb,var(--c) 70%,#000);box-shadow:0 8px 24px color-mix(in srgb,var(--c) 45%,transparent),0 0 0 6px rgba(255,255,255,.28)}
 .pm-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.pm-tags span{font-size:.76rem;font-weight:600;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--c,var(--muted)) 12%,var(--surface));color:var(--fg)}
@@ -472,7 +473,7 @@ html.pfin body{opacity:0;animation:pfin .4s ease .12s both}
 <div class="progress" aria-hidden="true"><b id="bar"></b></div>
 <div class="backrow"><button class="iconback" id="back" type="button" aria-label="Back" hidden>&larr;</button></div>
 <main id="stage" tabindex="-1"><noscript><nav><a href="/PA_test/professions/">Professions A to Z</a> &middot; <a href="/PA_test/blog/">Blog</a></nav><h1>Find work and study that fits you.</h1><p>Profind.academy asks a few playful questions, suggests three areas that suit you, and lets you try a day in a profession. Please turn on JavaScript to use it.</p></noscript></main>
-<footer class="legal">&copy; <span id="yr">2026</span> Profind.academy &middot; Built with AI. <span class="ver">v1.3z &middot; 22 Dec 10:22 UTC</span></footer>
+<footer class="legal">&copy; <span id="yr">2026</span> Profind.academy &middot; Built with AI. <span class="ver">v1.4a &middot; 22 Dec 10:34 UTC</span></footer>
 <div class="cookie" id="cookie" role="dialog" aria-labelledby="ck-t" hidden><p id="ck-t"><b>Cookies</b><br>We use cookies for analytics and marketing. They are optional and off until you choose. <a href="#" data-lg="cookies">Details</a></p>
 <div class="ckrow"><button class="sec" type="button" data-ck="none">Decline all</button><button class="btn" type="button" data-ck="all">Accept all</button></div>
 <button class="cklink" type="button" id="ck-more" aria-expanded="false" aria-controls="ck-panel">Choose what to allow</button>
@@ -1525,6 +1526,7 @@ function pmClose(quiet){
   if(!quiet&&pm.from&&pm.from.focus&&document.contains(pm.from))pm.from.focus({preventScroll:true});
 }
 function proImg(name,col){
+  if(COVERS.has(slugOf(name)))return '<div class="pm-img cover" style="--c:'+col+'"><img src="img/prof/'+slugOf(name)+'.webp" width="960" height="549" alt="'+esc(name)+'" decoding="async"></div>';
   let h=0;for(let i=0;i<name.length;i++)h=(h*31+name.charCodeAt(i))>>>0;
   const r=()=>{h=(h*1664525+1013904223)>>>0;return h/4294967296;};
   const ini=name.split(/\s+/).filter(w=>/^[A-Za-z]/.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join('');
