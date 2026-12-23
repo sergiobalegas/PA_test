@@ -4,6 +4,7 @@
 <meta name="format-detection" content="telephone=no,email=no,address=no">
 <meta name="description" content="Answer a few playful questions to find areas of work and study that suit you, then try a day in a profession and see how well it fits.">
 <link rel="canonical" href="https://profind.academy/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#F2F4F8">
 <meta property="og:type" content="website">
@@ -158,8 +159,8 @@ span.balloon{cursor:default;pointer-events:none}
 .tick{position:absolute;top:9%;right:12%;width:26px;height:26px;border-radius:50%;background:var(--bg);color:var(--fg);display:none;place-items:center;font-size:.85rem;line-height:1}
 .balloon[aria-pressed="true"] .skin{outline:3px solid var(--fg);outline-offset:5px}
 .balloon[aria-pressed="true"] .tick{display:grid}
-.balloon.pop{animation:pop .5s cubic-bezier(.3,.7,.3,1) forwards}
-.balloon.away{animation:away .6s cubic-bezier(.4,0,.6,1) forwards}
+.balloon.pop{animation:pop .4s cubic-bezier(.3,.7,.3,1) forwards}
+.balloon.away{animation:away .4s cubic-bezier(.4,0,.6,1) forwards}
 
 .duel{display:flex;justify-content:center;align-items:center;gap:16px;position:relative;margin:clamp(30px,5vh,50px) auto 0;padding-bottom:20px;--w:min(178px,41vw)}
 .duel .label{font-size:1rem}
@@ -392,7 +393,7 @@ span.balloon{cursor:default;pointer-events:none}
 .flip .fr{background:var(--bg)}.flip .fr b{display:block;font-size:1.02rem}.flip .fr small{color:var(--muted)}
 .flip .bk{transform:rotateY(180deg);background:color-mix(in srgb,var(--c) 11%,var(--surface));border-color:color-mix(in srgb,var(--c) 45%,var(--line));font-size:.95rem;display:flex;align-items:center}
 
-.sw{animation:none}.sw.outl{animation:swoutl .17s ease-in both}.sw.outr{animation:swoutr .17s ease-in both}@keyframes swoutl{to{opacity:0;transform:translateX(-40px)}}@keyframes swoutr{to{opacity:0;transform:translateX(40px)}}.dtime{transition:transform .3s}.sw.fromr .dtime,.sw.froml .dtime{animation:tpop .5s .15s cubic-bezier(.2,.8,.2,1) both}@keyframes tpop{from{transform:scale(.6);opacity:0}}.sw.fromr{animation:fromr .45s cubic-bezier(.2,.8,.2,1) both}.sw.froml{animation:froml .45s cubic-bezier(.2,.8,.2,1) both}.sw.fade,.hotinfo.fade{animation:fade .4s both}
+.sw{animation:none}.sw.outl{animation:swoutl .11s ease-in both}.sw.outr{animation:swoutr .11s ease-in both}@keyframes swoutl{to{opacity:0;transform:translateX(-40px)}}@keyframes swoutr{to{opacity:0;transform:translateX(40px)}}.dtime{transition:transform .3s}.sw.fromr .dtime,.sw.froml .dtime{animation:tpop .5s .15s cubic-bezier(.2,.8,.2,1) both}@keyframes tpop{from{transform:scale(.6);opacity:0}}.sw.fromr{animation:fromr .45s cubic-bezier(.2,.8,.2,1) both}.sw.froml{animation:froml .45s cubic-bezier(.2,.8,.2,1) both}.sw.fade,.hotinfo.fade{animation:fade .4s both}
 @keyframes fromr{from{opacity:0;transform:translateX(56px)}to{opacity:1;transform:none}}
 @keyframes froml{from{opacity:0;transform:translateX(-56px)}to{opacity:1;transform:none}}
 .tstage.in-slide{animation:fromr .5s cubic-bezier(.2,.8,.2,1) both}.tstage.in-fade{animation:fade .55s ease both}.tstage.out-slide{animation:outl .2s ease both}.tstage.out-fade{animation:outf .2s ease both}
@@ -478,7 +479,7 @@ html.pfin body{opacity:0;animation:pfin .4s ease .12s both}
 <div class="progress" aria-hidden="true"><b id="bar"></b></div>
 <div class="backrow"><button class="iconback" id="back" type="button" aria-label="Back" hidden>&larr;</button></div>
 <main id="stage" tabindex="-1"><noscript><nav><a href="/PA_test/professions/">Professions A to Z</a> &middot; <a href="/PA_test/blog/">Blog</a></nav><h1>Find work and study that fits you.</h1><p>Profind.academy asks a few playful questions, suggests three areas that suit you, and lets you try a day in a profession. Please turn on JavaScript to use it.</p></noscript></main>
-<footer class="legal">&copy; <span id="yr">2026</span> Profind.academy &middot; Built with AI. <span class="ver">v1.4g &middot; 23 Dec 13:21 UTC</span></footer>
+<footer class="legal">&copy; <span id="yr">2026</span> Profind.academy &middot; Built with AI. <span class="ver">v1.4h &middot; 23 Dec 13:36 UTC</span></footer>
 <div class="cookie" id="cookie" role="dialog" aria-labelledby="ck-t" hidden><p id="ck-t"><b>Cookies</b><br>We use cookies for analytics and marketing. They are optional and off until you choose. <a href="#" data-lg="cookies">Details</a></p>
 <div class="ckrow"><button class="sec" type="button" data-ck="none">Decline all</button><button class="btn" type="button" data-ck="all">Accept all</button></div>
 <button class="cklink" type="button" id="ck-more" aria-expanded="false" aria-controls="ck-panel">Choose what to allow</button>
@@ -891,7 +892,7 @@ function view(){
     const ld=lay('duel'+n,2,{smin:.95,smax:1.05,ymin:-6,ymax:16});
     return '<section class="scene"><p class="eyebrow">'+(n+1)+' '+_t('of')+' '+DUELS.length+'</p><h2 class="q" tabindex="-1">'+_t('Which sounds more like you?')+'</h2><div class="duel">'+ld.order.map((idx,k)=>balloon(pair[idx].t,k,ld.items[k],{id:String(idx)})).join('')+'<span class="or" aria-hidden="true">'+_t('or')+'</span></div></section>';
   }
-  if(step===S_ACCOUNT)return '<section class="scene"><p class="eyebrow">'+_t('One last step')+'</p><h2 class="q" tabindex="-1">'+_t('Sign in to see your map')+'</h2><div data-auth></div></section>';
+  if(step===S_ACCOUNT)return '<section class="scene"><p class="eyebrow">'+_t('One last step')+'</p><h2 class="q" tabindex="-1">'+_t('Sign in to save your results')+'</h2><div data-auth></div></section>';
   if(step===S_PROFILE)return profileView();
   if(step===S_EXP)return expView();
   if(step===S_TRY)return tryView();
@@ -1066,7 +1067,7 @@ function resetRun(){occ=null;picked=[];notSure=false;duel=DUELS.map(()=>null);mo
 function choose(el,cb){
   busy=true;el.classList.add('pop');
   stage.querySelectorAll('.balloon').forEach(b=>{if(b!==el)b.classList.add('away');});
-  setTimeout(()=>{busy=false;cb();},580);
+  setTimeout(()=>{busy=false;cb();},400);
 }
 let toastHide=null;
 function toast(msg){
@@ -1869,11 +1870,11 @@ function trReady(){
   if(key==='refl')return s.refl[REFL[+k[4]].k]!==undefined;
   return true;
 }
-document.addEventListener('load',e=>{if(e.target&&e.target.tagName==='IMG')e.target.classList.add('ld');},true);document.addEventListener('error',e=>{if(e.target&&e.target.tagName==='IMG')e.target.classList.add('ld');},true);setInterval(()=>{document.querySelectorAll('img:not(.ld)').forEach(i=>{if(i.complete)i.classList.add('ld');});},1200);
+document.addEventListener('load',e=>{if(e.target&&e.target.tagName==='IMG'){e.target.classList.add('ld');IMGOK.add(e.target.getAttribute('src'));}},true);document.addEventListener('error',e=>{if(e.target&&e.target.tagName==='IMG')e.target.classList.add('ld');},true);setInterval(()=>{document.querySelectorAll('img:not(.ld)').forEach(i=>{if(i.complete)i.classList.add('ld');});},1200);
 const COVERS=new Set();/*COVERS:START*/["accountant", "administrative-assistant", "aircraft-maintenance-technician", "architect", "baker", "barista", "cabin-crew", "car-mechanic", "care-worker-for-older-people", "carpenter", "chef", "chimney-sweep", "civil-engineer", "cook", "cooper", "cybersecurity-specialist", "data-analyst", "dentist", "doctor", "dog-trainer", "electric-vehicle-technician", "electrician", "emergency-dispatcher", "ev-charger-installer", "farrier", "firefighter", "fitness-instructor", "florist", "foley-artist", "game-developer", "gardener", "glassblower", "graphic-designer", "hairdresser", "harbour-pilot", "heat-pump-installer", "hotel-manager", "hr-officer", "journalist", "landscaper", "lawyer", "livestock-farmer", "logistics-coordinator", "luthier", "marine-biologist", "mediator", "midwife", "nurse", "nutritionist", "occupational-therapist", "paramedic", "personal-trainer", "pharmacist", "photographer", "physiotherapist", "pilot", "plumber", "police-officer", "primary-school-teacher", "private-tutor", "psychologist", "secondary-school-teacher", "shop-assistant", "social-media-manager", "social-worker", "software-developer", "solar-farm-technician", "solar-panel-installer", "special-education-teacher", "sports-coach", "taxidermist", "teaching-assistant", "tour-guide", "train-driver", "translator", "urban-planner", "ux-designer", "veterinarian", "veterinary-nurse", "waiter", "warehouse-operator", "web-developer", "welder", "wind-turbine-technician", "zookeeper"].forEach(k=>COVERS.add(k));/*COVERS:END*/
-const STEPIMG=new Set();/*STEPIMG:START*/["accountant-a", "accountant-b", "administrative-assistant-a", "administrative-assistant-b", "aircraft-maintenance-technician-a", "aircraft-maintenance-technician-b", "architect-a", "architect-b", "baker-a", "baker-b", "barista-a", "barista-b", "cabin-crew-a", "cabin-crew-b", "car-mechanic-a", "car-mechanic-b", "care-worker-for-older-people-a", "care-worker-for-older-people-b", "carpenter-a", "carpenter-b", "chef-a", "chef-b", "chimney-sweep-a", "chimney-sweep-b", "civil-engineer-a", "civil-engineer-b", "cook-a", "cook-b", "cooper-a", "cooper-b", "cybersecurity-specialist-a", "cybersecurity-specialist-b", "data-analyst-a", "data-analyst-b", "dentist-a", "dentist-b", "doctor-a", "doctor-b", "dog-trainer-a", "dog-trainer-b", "electric-vehicle-technician-a", "electric-vehicle-technician-b", "electrician-a", "electrician-b", "emergency-dispatcher-a", "emergency-dispatcher-b", "ev-charger-installer-a", "ev-charger-installer-b", "farrier-a", "farrier-b", "firefighter-a", "firefighter-b", "fitness-instructor-a", "fitness-instructor-b", "florist-a", "florist-b", "foley-artist-a", "foley-artist-b", "game-developer-a", "game-developer-b", "gardener-a", "gardener-b", "glassblower-a", "glassblower-b", "graphic-designer-a", "graphic-designer-b", "hairdresser-a", "hairdresser-b", "harbour-pilot-a", "harbour-pilot-b", "heat-pump-installer-a", "heat-pump-installer-b", "hotel-manager-a", "hotel-manager-b", "hr-officer-a", "hr-officer-b", "journalist-a", "journalist-b", "landscaper-a", "landscaper-b", "lawyer-a", "lawyer-b", "livestock-farmer-a", "livestock-farmer-b", "logistics-coordinator-a", "logistics-coordinator-b", "luthier-a", "luthier-b", "marine-biologist-a", "marine-biologist-b", "mediator-a", "mediator-b", "midwife-a", "midwife-b", "nurse-a", "nurse-b", "nutritionist-a", "nutritionist-b", "occupational-therapist-a", "occupational-therapist-b", "paramedic-a", "paramedic-b", "personal-trainer-a", "personal-trainer-b", "pharmacist-a", "pharmacist-b", "photographer-a", "photographer-b", "physiotherapist-a", "physiotherapist-b", "pilot-a", "pilot-b", "plumber-a", "plumber-b", "police-officer-a", "police-officer-b", "primary-school-teacher-a", "primary-school-teacher-b", "private-tutor-a", "private-tutor-b", "psychologist-a", "psychologist-b", "secondary-school-teacher-a", "secondary-school-teacher-b", "shop-assistant-a", "shop-assistant-b", "social-media-manager-a", "social-media-manager-b", "social-worker-a", "social-worker-b", "software-developer-a", "software-developer-b", "solar-farm-technician-a", "solar-farm-technician-b", "solar-panel-installer-a", "solar-panel-installer-b", "special-education-teacher-a", "special-education-teacher-b", "sports-coach-a", "sports-coach-b", "taxidermist-a", "taxidermist-b", "teaching-assistant-a", "teaching-assistant-b", "tour-guide-a", "tour-guide-b", "train-driver-a", "train-driver-b", "translator-a", "translator-b", "urban-planner-a", "urban-planner-b", "ux-designer-a", "ux-designer-b", "veterinarian-a", "veterinarian-b", "veterinary-nurse-a", "veterinary-nurse-b", "waiter-a", "waiter-b", "warehouse-operator-a", "warehouse-operator-b", "web-developer-a", "web-developer-b", "welder-a", "welder-b", "wind-turbine-technician-a", "wind-turbine-technician-b", "zookeeper-a", "zookeeper-b"].forEach(k=>STEPIMG.add(k));/*STEPIMG:END*/
-function stepPic(name,k,seed,col,tall){const s=slugOf(name)+'-'+k;return STEPIMG.has(s)?'<figure class="tpic step"><img src="img/step/'+s+'.webp" width="800" height="400" alt="" decoding="async"></figure>':pic(seed,col,'',tall);}
-function coverPic(name){const k=slugOf(name);return COVERS.has(k)?'<figure class="tpic cover"><img src="img/prof/'+k+'.webp" width="960" height="549" alt="" decoding="async"></figure>':'';}
+const IMGOK=new Set();const STEPIMG=new Set();/*STEPIMG:START*/["accountant-a", "accountant-b", "administrative-assistant-a", "administrative-assistant-b", "aircraft-maintenance-technician-a", "aircraft-maintenance-technician-b", "architect-a", "architect-b", "baker-a", "baker-b", "barista-a", "barista-b", "cabin-crew-a", "cabin-crew-b", "car-mechanic-a", "car-mechanic-b", "care-worker-for-older-people-a", "care-worker-for-older-people-b", "carpenter-a", "carpenter-b", "chef-a", "chef-b", "chimney-sweep-a", "chimney-sweep-b", "civil-engineer-a", "civil-engineer-b", "cook-a", "cook-b", "cooper-a", "cooper-b", "cybersecurity-specialist-a", "cybersecurity-specialist-b", "data-analyst-a", "data-analyst-b", "dentist-a", "dentist-b", "doctor-a", "doctor-b", "dog-trainer-a", "dog-trainer-b", "electric-vehicle-technician-a", "electric-vehicle-technician-b", "electrician-a", "electrician-b", "emergency-dispatcher-a", "emergency-dispatcher-b", "ev-charger-installer-a", "ev-charger-installer-b", "farrier-a", "farrier-b", "firefighter-a", "firefighter-b", "fitness-instructor-a", "fitness-instructor-b", "florist-a", "florist-b", "foley-artist-a", "foley-artist-b", "game-developer-a", "game-developer-b", "gardener-a", "gardener-b", "glassblower-a", "glassblower-b", "graphic-designer-a", "graphic-designer-b", "hairdresser-a", "hairdresser-b", "harbour-pilot-a", "harbour-pilot-b", "heat-pump-installer-a", "heat-pump-installer-b", "hotel-manager-a", "hotel-manager-b", "hr-officer-a", "hr-officer-b", "journalist-a", "journalist-b", "landscaper-a", "landscaper-b", "lawyer-a", "lawyer-b", "livestock-farmer-a", "livestock-farmer-b", "logistics-coordinator-a", "logistics-coordinator-b", "luthier-a", "luthier-b", "marine-biologist-a", "marine-biologist-b", "mediator-a", "mediator-b", "midwife-a", "midwife-b", "nurse-a", "nurse-b", "nutritionist-a", "nutritionist-b", "occupational-therapist-a", "occupational-therapist-b", "paramedic-a", "paramedic-b", "personal-trainer-a", "personal-trainer-b", "pharmacist-a", "pharmacist-b", "photographer-a", "photographer-b", "physiotherapist-a", "physiotherapist-b", "pilot-a", "pilot-b", "plumber-a", "plumber-b", "police-officer-a", "police-officer-b", "primary-school-teacher-a", "primary-school-teacher-b", "private-tutor-a", "private-tutor-b", "psychologist-a", "psychologist-b", "secondary-school-teacher-a", "secondary-school-teacher-b", "shop-assistant-a", "shop-assistant-b", "social-media-manager-a", "social-media-manager-b", "social-worker-a", "social-worker-b", "software-developer-a", "software-developer-b", "solar-farm-technician-a", "solar-farm-technician-b", "solar-panel-installer-a", "solar-panel-installer-b", "special-education-teacher-a", "special-education-teacher-b", "sports-coach-a", "sports-coach-b", "taxidermist-a", "taxidermist-b", "teaching-assistant-a", "teaching-assistant-b", "tour-guide-a", "tour-guide-b", "train-driver-a", "train-driver-b", "translator-a", "translator-b", "urban-planner-a", "urban-planner-b", "ux-designer-a", "ux-designer-b", "veterinarian-a", "veterinarian-b", "veterinary-nurse-a", "veterinary-nurse-b", "waiter-a", "waiter-b", "warehouse-operator-a", "warehouse-operator-b", "web-developer-a", "web-developer-b", "welder-a", "welder-b", "wind-turbine-technician-a", "wind-turbine-technician-b", "zookeeper-a", "zookeeper-b"].forEach(k=>STEPIMG.add(k));/*STEPIMG:END*/
+function stepPic(name,k,seed,col,tall){const s=slugOf(name)+'-'+k;return STEPIMG.has(s)?'<figure class="tpic step"><img src="img/step/'+s+'.webp"'+(IMGOK.has('img/step/'+s+'.webp')?' class="ld"':'')+' width="800" height="400" alt="" decoding="async"></figure>':pic(seed,col,'',tall);}
+function coverPic(name){const k=slugOf(name);return COVERS.has(k)?'<figure class="tpic cover"><img src="img/prof/'+k+'.webp"'+(IMGOK.has('img/prof/'+k+'.webp')?' class="ld"':'')+' width="960" height="549" alt="" decoding="async"></figure>':'';}
 function pic(seed,col,cap,tall){
   let h=0;for(let i=0;i<seed.length;i++)h=(h*31+seed.charCodeAt(i))>>>0;
   const r=()=>{h=(h*1664525+1013904223)>>>0;return h/4294967296;},id='pg'+(h%9973);
@@ -1886,11 +1887,11 @@ const FUSE='<svg viewBox="0 0 300 200" class="fuse" aria-hidden="true"><rect x="
 
 function dayHtml(col){
   const c=tr.c,s=tr.st,d=c.day[s.day],last=c.day.length-1;
-  return stepPic(tr.name,'a',d[0]+tr.name,col,true)+'<div class="dayhead"><h4>'+esc(d[1])+'</h4></div><p>'+esc(d[2])+'</p><div class="dots" aria-hidden="true">'+c.day.map((x,j)=>'<i class="'+(j<=s.day?'on':'')+'"></i>').join('')+'</div><div class="tnav">'+(s.day>0?'<button type="button" class="linkbtn" data-tr="dprev">'+_t('&larr; Earlier')+'</button>':'<span></span>')+(s.day<last?'<button type="button" class="btn small" data-tr="dnext">'+_t('Later in the day &rarr;')+'</button>':'<span></span>')+'</div>';
+  return '<div class="dayhead"><h4>'+esc(d[1])+'</h4></div><p>'+esc(d[2])+'</p><div class="dots" aria-hidden="true">'+c.day.map((x,j)=>'<i class="'+(j<=s.day?'on':'')+'"></i>').join('')+'</div><div class="tnav">'+(s.day>0?'<button type="button" class="linkbtn" data-tr="dprev">'+_t('&larr; Earlier')+'</button>':'<span></span>')+(s.day<last?'<button type="button" class="btn small" data-tr="dnext">'+_t('Later in the day &rarr;')+'</button>':'<span></span>')+'</div>';
 }
 function learnHtml(col){
   const L=tr.c.learn,s=tr.st.learn,ch=L.chapters[s.ch],last=L.chapters.length-1;
-  return stepPic(tr.name,'b',ch.t+tr.name,col,false)+'<p class="lcount">'+_t('Chapter')+' '+(s.ch+1)+' '+_t('of')+' '+L.chapters.length+'</p><h4 class="lt">'+esc(ch.t)+'</h4>'+ch.p.map(x=>'<p class="lp">'+esc(x)+'</p>').join('')+
+  return '<p class="lcount">'+_t('Chapter')+' '+(s.ch+1)+' '+_t('of')+' '+L.chapters.length+'</p><h4 class="lt">'+esc(ch.t)+'</h4>'+ch.p.map(x=>'<p class="lp">'+esc(x)+'</p>').join('')+
    (ch.dyk&&ch.dyk.length?'<div class="dyk"><b>'+_t('Did you know?')+'</b>'+ch.dyk.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>':'')+'<div class="lfacts">'+ch.facts.map(f=>'<div><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>').join('')+'</div>'+
    '<p class="lk">'+_t('Key terms')+'</p><div class="terms">'+ch.terms.map((t,j)=>'<button type="button" class="chip'+(s.term===j?' on':'')+_t('" data-tr="term" data-v="')+j+_t('" aria-pressed="')+(s.term===j)+'">'+esc(t[0])+'</button>').join('')+'</div>'+
    '<div class="termdef" aria-live="polite">'+(s.term>=0?esc(ch.terms[s.term][1]):_t('Tap a term to see what it means.'))+'</div>'+
@@ -1918,7 +1919,7 @@ function swapIn(id,html,dir,cb){
   clearTimeout(swapT);
   if(!dir||matchMedia('(prefers-reduced-motion: reduce)').matches){put();return;}
   el.classList.remove('fromr','froml','fade');el.classList.add(dir>0?'outl':'outr');
-  swapT=setTimeout(put,170);
+  swapT=setTimeout(put,110);
 }
 function tryView(){
   const a=AREAS.find(x=>x.id===tr.area),col=areaCol(a),k=tr.steps[tr.i],key=trKey(),c=tr.c,s=tr.st,n=tr.steps.length;
@@ -1928,10 +1929,10 @@ function tryView(){
     title=c.hook.title;
     body=(coverPic(tr.name)||pic(tr.name,col,'',true))+(c.hook.big?'<div class="bighero"><b>'+esc(c.hook.big[0])+'</b><span>'+esc(c.hook.big[1])+'</span></div>':'')+'<p class="tsub">'+esc(c.hook.sub)+'</p><div class="flips">'+c.hook.cards.map((f,j)=>'<button type="button" class="flip'+(s.hook[j]?' on':'')+_t('" data-tr="flip" data-v="')+j+_t('" aria-pressed="')+!!s.hook[j]+'"><span class="fi"><span class="fr"><b>'+esc(f[0])+'</b><small>'+_t('Tap to reveal')+'</small></span><span class="bk">'+esc(f[1])+'</span></span></button>').join('')+'</div>';
   }else if(key==='learn'){
-    title=c.learn.title;body='<div class="sw" id="sw">'+learnHtml(col)+'</div>';
+    title=c.learn.title;body=stepPic(tr.name,'b',tr.name+'b',col,false)+'<div class="sw" id="sw">'+learnHtml(col)+'</div>';
   }else if(key==='day'){
     title=c.dayTitle||(I18N.cur==='en'?_t('A day as ')+articleOf(tr.name)+' '+lcName(tr.name):_t('A day as ')+_t(tr.name).toLowerCase());
-    body='<div class="dclockrow"><span class="dtime" id="dclock" role="timer" aria-live="off">'+esc(c.day[s.day][0])+'</span></div><div class="sw" id="sw">'+dayHtml(col)+'</div>';
+    body='<div class="dclockrow"><span class="dtime" id="dclock" role="timer" aria-live="off">'+esc(c.day[s.day][0])+'</span></div>'+stepPic(tr.name,'a',tr.name+'a',col,true)+'<div class="sw" id="sw">'+dayHtml(col)+'</div>';
   }else if(key==='hot'){
     const h=c.hot;title=h.title;
     body='<p class="tsub">'+esc(h.intro)+'</p><div class="hotbox">'+FUSE+h.spots.map((p,j)=>'<button type="button" class="hs'+(s.hot.cur===j?' cur':'')+(s.hot.seen[j]?' seen':'')+_t('" style="left:')+p.x+_t('%;top:')+p.y+_t('%" data-tr="spot" data-v="')+j+_t('" aria-label="')+esc(p.t)+'"></button>').join('')+'</div><p class="cap">'+esc(h.cap)+'</p><div class="hotinfo" id="hotinfo" aria-live="polite">'+hotInfo()+'</div>';
